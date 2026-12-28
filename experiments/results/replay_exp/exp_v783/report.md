@@ -1,4 +1,4 @@
-# Circuit Analysis Report — `exp_v783_base`
+# Run `run_20261228T125422Z_0c08984a`
 
 - **Data Provenance:** SYNTHETIC TEST FIXTURE (Not biological FlyWire observations)
 - **Question:** Replay vs migration on LC4
@@ -7,16 +7,16 @@
 - **Resolution Policy:** `fail_closed`
 - **Execution Mode:** Primary Query
 
-## 1. Entity Resolution (the resolver)
+## 1. Neuron IDs
 
 | Original Input | Status | Resolved Root ID | Confidence | Cell Type | Note |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `720575940990000001` | `unchanged` | `720575940990000001` | 1.00 | LC4 |  |
 
-## 2. Circuit Connectivity (the tracer)
+## 2. Connections
 
 > [!NOTE]
-> Edge weights below represent anatomical chemical **synapse counts** (`synapse_count`) and predicted neurotransmitter identities—never measured physiological synaptic conductances or causal necessity.
+> The edge weights below are anatomical chemical **synapse counts** (`synapse_count`) and predicted neurotransmitters. They are not measured physiological conductances, and they say nothing about causal necessity.
 
 - **Seed Root IDs:** `720575940990000001`
 - **Nodes:** 3 | **Edges:** 2 | **Pagination Complete:** True
@@ -26,7 +26,7 @@
 | 1 | `720575940990000001` | `720575940990000003` | 48 | acetylcholine | PLP_L:48 |
 | 1 | `720575940990000001` | `720575940990000004` | 14 | acetylcholine | GNG:14 |
 
-## 3. Morphological Quality Control (morphology QC)
+## 3. Skeleton checks
 
 | Root ID | Cell Type | QC Status | Cable (um) | Components | Soma | Anomalies |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -34,7 +34,7 @@
 | `720575940990000003` | DNp01 | `passed` | 474.5 | 1 | True | None |
 | `720575940990000004` | GNG_IN_syn | `passed` | 240.8 | 1 | True | None |
 
-## 4. Independent Verification (the verifier)
+## 4. Checks on this result
 
 - **[PASS] `dataset_selection_and_capability`:** Dataset fafb_flywire (synthetic_fixture) supported.
 - **[PASS] `snapshot_context_consistency`:** Snapshot context consistently bound to v783.

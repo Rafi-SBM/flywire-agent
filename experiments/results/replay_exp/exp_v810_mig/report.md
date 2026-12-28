@@ -1,4 +1,4 @@
-# Circuit Analysis Report — `run_20261221T100650Z_33d21eaf`
+# Run `run_20261228T125425Z_bd4077b5`
 
 - **Data Provenance:** SYNTHETIC TEST FIXTURE (Not biological FlyWire observations)
 - **Question:** Replay vs migration on LC4
@@ -7,28 +7,28 @@
 - **Resolution Policy:** `fail_closed`
 - **Execution Mode:** Migration
 
-## 1. Entity Resolution (the resolver)
+## 1. Neuron IDs
 
 | Original Input | Status | Resolved Root ID | Confidence | Cell Type | Note |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `720575940990000001` | `many_to_one_merge` | `720575940990810001` | 1.00 | LC4 |  |
 
-## 2. Circuit Connectivity (the tracer)
+## 2. Connections
 
 > [!NOTE]
-> Edge weights below represent anatomical chemical **synapse counts** (`synapse_count`) and predicted neurotransmitter identities—never measured physiological synaptic conductances or causal necessity.
+> The edge weights below are anatomical chemical **synapse counts** (`synapse_count`) and predicted neurotransmitters. They are not measured physiological conductances, and they say nothing about causal necessity.
 
 - **Seed Root IDs:** `720575940990810001`
 - **Nodes:** 1 | **Edges:** 0 | **Pagination Complete:** True
 - **Empty Result Reason:** `no_edges_matched_filters_or_zero_connectivity_in_snapshot`
 
-## 3. Morphological Quality Control (morphology QC)
+## 3. Skeleton checks
 
 | Root ID | Cell Type | QC Status | Cable (um) | Components | Soma | Anomalies |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
 | `720575940990810001` | LC4 | `insufficient_information` | 0.0 | 0 | False | skeleton_unavailable |
 
-## 4. Independent Verification (the verifier)
+## 4. Checks on this result
 
 - **Negative Result Disambiguation:** `genuine_zero_connectivity_under_active_filters`
 - **[PASS] `dataset_selection_and_capability`:** Dataset fafb_flywire (synthetic_fixture) supported.

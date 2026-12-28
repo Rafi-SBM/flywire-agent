@@ -58,14 +58,14 @@
     }
   ],
   "artifact_paths": {
-    "edges.parquet": "experiments/results/replay_exp/exp_v783_replay/edges.parquet",
-    "entities.parquet": "experiments/results/replay_exp/exp_v783_replay/entities.parquet",
-    "manifest.json": "experiments/results/replay_exp/exp_v783_replay/manifest.json",
-    "plan.json": "experiments/results/replay_exp/exp_v783_replay/plan.json",
-    "qc-report.json": "experiments/results/replay_exp/exp_v783_replay/qc-report.json",
-    "report.md": "experiments/results/replay_exp/exp_v783_replay/report.md",
-    "scene.json": "experiments/results/replay_exp/exp_v783_replay/scene.json",
-    "verification.json": "experiments/results/replay_exp/exp_v783_replay/verification.json"
+    "edges.parquet": "edges.parquet",
+    "entities.parquet": "entities.parquet",
+    "manifest.json": "manifest.json",
+    "plan.json": "plan.json",
+    "qc-report.json": "qc-report.json",
+    "report.md": "report.md",
+    "scene.json": "scene.json",
+    "verification.json": "verification.json"
   },
   "completeness": {
     "empty_result_reason": null,
@@ -86,7 +86,7 @@
       40.0
     ]
   },
-  "created_utc": "2026-12-21T10:06:49.965620Z",
+  "created_utc": "2026-12-28T12:54:25.195600Z",
   "dataset": "fafb_flywire",
   "datastack": "flywire_fafb_production",
   "dependency_versions": {
@@ -104,8 +104,8 @@
     "typer": "0.29.5"
   },
   "errors": [],
-  "execution_duration_sec": 0.007356,
-  "git_commit": null,
+  "execution_duration_sec": 0.007426,
+  "git_commit": "f90d229",
   "input_hashes": {
     "plan_sha256": "e8567e08d86b87619cc472610cb2c66cb422b602d73c4f5d0a59d6c0b4a5f99c"
   },
@@ -122,11 +122,11 @@
     "entities.parquet": "02985ff4e7b437e992becc685ab6de999ce0973ae4e1b875c1d1150acf9482a8",
     "plan.json": "ee6b7b1b785dae7b7b7ca40ebc994b40abad7d9b28130b944d620740c98aa96e",
     "qc-report.json": "d3a826cda2ef832c862e46139dda90416864cf53c0088696691d76f813b21c4f",
-    "report.md": "d60d3fc8b2ea19c5c7a7e84be76a3505a2829dccc8cd37bd622698d2280017e3",
+    "report.md": "215070247588a8b0145ca3b7041a16b8082175e7a654ad99b5a8ad5d5f4e2990",
     "scene.json": "cc4287f3208a5cd38d1611ad46bd6cc1762638b8e055ad0f366b7b923d5d509e",
     "verification.json": "570f69bfd5ee48568ea92479e8eede1c2c39542449b1f2c6951e13bcceb658c5"
   },
-  "package_version": "0.1.0",
+  "package_version": "0.2.0",
   "plan_hash_sha256": "e8567e08d86b87619cc472610cb2c66cb422b602d73c4f5d0a59d6c0b4a5f99c",
   "question": "Replay vs migration on LC4",
   "random_seed": 0,
@@ -136,7 +136,7 @@
   "release_tag": null,
   "replay_requires_local_archive": false,
   "resolution_policy": "fail_closed",
-  "run_id": "run_20261221T100649Z_a6d4ca74",
+  "run_id": "run_20261228T125425Z_1d659351",
   "schema_version": "1.0.0",
   "table_versions": {},
   "verification_status": "SUCCESS",

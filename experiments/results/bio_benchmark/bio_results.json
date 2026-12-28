@@ -1756,7 +1756,7 @@
       ],
       "peak_traced_memory_kb": 330975.62
     },
-    "2_fafbseg_style_script": {
+    "2_one_hop_lookup": {
       "tasks_evaluated": 18,
       "biological_tasks": 16,
       "invalid_control_tasks": 2,

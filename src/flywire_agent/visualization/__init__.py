@@ -1,4 +1,4 @@
-"""Coordinate-validated Neuroglancer scene generation (scene export)."""
+"""Neuroglancer scenes with checked coordinates."""
 
 from flywire_agent.visualization.scene import (
     build_neuroglancer_scene,

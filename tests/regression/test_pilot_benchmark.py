@@ -19,8 +19,8 @@ def test_pilot_benchmark_15_regression(tmp_path: Path) -> None:
 
     res = run_pilot_benchmark(out_dir=tmp_path / "bench")
     full = res["methods"]["5_flywire_full_deterministic"]
-    naive = res["methods"]["1_naive_caveclient"]
-    fafbseg_auto = res["methods"]["2_fafbseg_auto_l2"]
+    naive = res["methods"]["1_unpinned_lookup"]
+    largest_overlap = res["methods"]["2_largest_overlap"]
 
     assert full["tasks_evaluated"] == 15
     assert full["uncaught_execution_failures"] == 0
@@ -35,4 +35,4 @@ def test_pilot_benchmark_15_regression(tmp_path: Path) -> None:
 
     # Confirm baseline methods exhibit the exact reliability failures hypothesized
     assert naive["silent_wrong_id_mappings"] > 0
-    assert fafbseg_auto["silent_wrong_id_mappings"] > 0
+    assert largest_overlap["silent_wrong_id_mappings"] > 0

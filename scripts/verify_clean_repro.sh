@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Phase 21 — Clean isolated environment reproduction check
+# Build a fresh environment from uv.lock and run the offline tests in it
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP_REPRO="$(mktemp -d)"
 trap 'rm -rf "$TMP_REPRO"' EXIT

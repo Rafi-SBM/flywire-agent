@@ -27,7 +27,7 @@
         "latency_p95_ms": 769.96,
         "peak_traced_memory_kb": 330975.62
       },
-      "2_fafbseg_style_script": {
+      "2_one_hop_lookup": {
         "tasks_evaluated": 18,
         "biological_tasks": 16,
         "invalid_control_tasks": 2,
@@ -145,7 +145,7 @@
       "benchmark": "CircuitBench-Pilot-15",
       "note": "15-task pilot suite combining controlled synthetic drift/QC cases (n=14) and verified biological v783 metadata excerpt (n=1). Results must not be over-generalized beyond evaluated tasks.",
       "methods": {
-        "1_naive_caveclient": {
+        "1_unpinned_lookup": {
           "tasks_evaluated": 15,
           "uncaught_execution_failures": 1,
           "silent_wrong_id_mappings": 3,
@@ -166,7 +166,7 @@
           "latency_p95_ms": 81.507,
           "peak_traced_memory_kb": 195.46
         },
-        "2_fafbseg_auto_l2": {
+        "2_largest_overlap": {
           "tasks_evaluated": 15,
           "uncaught_execution_failures": 1,
           "silent_wrong_id_mappings": 2,

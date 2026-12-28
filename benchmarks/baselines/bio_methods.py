@@ -52,10 +52,15 @@ def run_independent_direct_query(task: BioBenchmarkTask, ref: IndependentBioRefe
     )
 
 
-def run_fafbseg_style_baseline(
+def run_one_hop_lookup_baseline(
     task: BioBenchmarkTask, *, adapter: ConnectomeAdapter | None = None
 ) -> BioRunOutcome:
-    """Simulate typical fafbseg/static script: no independent verifier, silently drops invalid/cleft."""
+    """One-hop edge lookup with no ID check and no filter check.
+
+    A stand-in written for this benchmark, not a run of fafbseg or any other package. It never
+    rejects a bad query because it has no code that could, so its score on the invalid controls
+    is by construction. It also ignores multi-hop requests.
+    """
     t0 = time.perf_counter()
     plan = task.plan
     active_adapter = adapter or create_adapter(plan.snapshot, static_dir=plan.snapshot.archive_path)
@@ -71,7 +76,7 @@ def run_fafbseg_style_baseline(
         )
     except FlywireAgentDatasetError as exc:
         return BioRunOutcome(
-            method="2_fafbseg_style_script",
+            method="2_one_hop_lookup",
             task_id=task.task_id,
             rejected_invalid=True,
             reported_status="ERROR",
@@ -84,7 +89,7 @@ def run_fafbseg_style_baseline(
         edges[k] = edges.get(k, 0) + int(r["syn_count"])
     false_success = task.expects_rejection and len(edges) == 0
     return BioRunOutcome(
-        method="2_fafbseg_style_script",
+        method="2_one_hop_lookup",
         task_id=task.task_id,
         rejected_invalid=False,
         false_success=false_success,
@@ -99,7 +104,7 @@ def run_fafbseg_style_baseline(
 def run_deterministic_engine_only(
     task: BioBenchmarkTask, *, adapter: ConnectomeAdapter | None = None
 ) -> BioRunOutcome:
-    """Our the resolver + the tracer WITHOUT IndependentVerifier."""
+    """Resolver and tracer without the verifier."""
     t0 = time.perf_counter()
     plan = task.plan
     active_adapter = adapter or create_adapter(plan.snapshot, static_dir=plan.snapshot.archive_path)

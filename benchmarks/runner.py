@@ -8,12 +8,12 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.baselines.methods import (
-    run_fafbseg_auto_l2_baseline,
     run_full_deterministic_engine,
-    run_naive_cave_baseline,
+    run_largest_overlap_baseline,
     run_no_self_heal_engine,
     run_orchestrated_engine,
     run_static_export_baseline,
+    run_unpinned_lookup_baseline,
 )
 from benchmarks.metrics.evaluator import evaluate_method_outcomes
 from benchmarks.tasks.pilot_15 import get_pilot_15_tasks
@@ -23,8 +23,8 @@ def run_pilot_benchmark(out_dir: Path | str | None = None) -> dict[str, Any]:
     """Run all 15 the benchmark pilot tasks across all 6 comparison baselines."""
     tasks = get_pilot_15_tasks()
     runners = [
-        ("1_naive_caveclient", run_naive_cave_baseline),
-        ("2_fafbseg_auto_l2", run_fafbseg_auto_l2_baseline),
+        ("1_unpinned_lookup", run_unpinned_lookup_baseline),
+        ("2_largest_overlap", run_largest_overlap_baseline),
         ("3_static_export", run_static_export_baseline),
         ("4_flywire_no_self_heal", run_no_self_heal_engine),
         ("5_flywire_full_deterministic", run_full_deterministic_engine),

@@ -45,7 +45,7 @@ def test_bio_benchmark_with_local_feather_fixture(tmp_path: Path) -> None:
 
     summary = run_bio_benchmark(data_dir=tmp_path, out_dir=tmp_path / "bio_out")
     full = summary["methods"]["4_flywire_full_verified"]
-    fafbseg_style = summary["methods"]["2_fafbseg_style_script"]
+    one_hop = summary["methods"]["2_one_hop_lookup"]
 
     assert full["tasks_evaluated"] == 18
     assert full["invalid_queries_rejected"] == 2
@@ -53,4 +53,4 @@ def test_bio_benchmark_with_local_feather_fixture(tmp_path: Path) -> None:
     assert full["exact_edge_count_agreement"] == 1.0
     assert full["missing_edges_total"] == 0
     assert full["extra_edges_total"] == 0
-    assert fafbseg_style["false_success_count"] >= 1
+    assert one_hop["false_success_count"] >= 1

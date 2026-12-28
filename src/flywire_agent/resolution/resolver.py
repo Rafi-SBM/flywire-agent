@@ -1,4 +1,4 @@
-"""Version-aware, fail-closed identifier reconciliation engine (the resolver)."""
+"""Resolve neuron IDs for one release, and stop when the answer is not clear."""
 
 from __future__ import annotations
 

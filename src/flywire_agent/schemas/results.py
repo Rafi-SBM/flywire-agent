@@ -165,7 +165,7 @@ class CellTypeEdgeRecord(BaseModel):
 
 
 class CellTypeConnectivityResult(BaseModel):
-    """Deterministic output of cell-type aggregation cell-type-aggregated connectivity analysis."""
+    """Connectivity totals between cell types."""
 
     model_config = ConfigDict(extra="forbid")
 

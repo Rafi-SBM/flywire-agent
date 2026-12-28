@@ -152,6 +152,26 @@ def test_independent_verifier_detects_tampered_total() -> None:
     assert "type_aggregation_sum_consistency" in failed
 
 
+def test_verifier_catches_a_bug_in_the_aggregation_code(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The recount must not reuse the code it checks, or a shared bug would pass."""
+    from flywire_agent.connectivity import type_aggregation as ta
+
+    original = ta._aggregate
+
+    def double_counts(rows, label_map, spec):  # type: ignore[no-untyped-def]
+        return original(rows + rows, label_map, spec)
+
+    monkeypatch.setattr(ta, "_aggregate", double_counts)
+    ctx = _static_ctx()
+    adapter = create_adapter(ctx, static_dir=GAP_FIXTURE)
+    spec = TypeAggregationSpec(min_type_total_synapses=1)
+    result = CellTypeConnectivityAnalyzer(adapter).analyze(["AAA"], spec, ctx)
+    report = IndependentTypeAggregationVerifier().verify(
+        adapter=adapter, result=result, spec=spec, context=ctx
+    )
+    assert report.overall_status == ExecutionStatus.FAILED_VERIFICATION
+
+
 @pytest.mark.skipif(
     not REAL_CONN.exists(),
     reason="Real v783 connectivity table not present; biological validation skipped.",

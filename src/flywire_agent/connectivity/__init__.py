@@ -1,4 +1,4 @@
-"""Deterministic multi-hop circuit query engine (the tracer + cell-type aggregation)."""
+"""Deterministic multi-hop circuit query engine and totals by cell type."""
 
 from flywire_agent.connectivity.tracer import Tracer
 from flywire_agent.connectivity.type_aggregation import (

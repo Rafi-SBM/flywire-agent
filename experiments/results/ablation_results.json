@@ -3,7 +3,7 @@
     "benchmark": "CircuitBench-Pilot-15",
     "note": "15-task pilot suite combining controlled synthetic drift/QC cases (n=14) and verified biological v783 metadata excerpt (n=1). Results must not be over-generalized beyond evaluated tasks.",
     "methods": {
-      "1_naive_caveclient": {
+      "1_unpinned_lookup": {
         "tasks_evaluated": 15,
         "uncaught_execution_failures": 1,
         "silent_wrong_id_mappings": 3,
@@ -24,7 +24,7 @@
         "latency_p95_ms": 785.053,
         "peak_traced_memory_kb": 27996.71
       },
-      "2_fafbseg_auto_l2": {
+      "2_largest_overlap": {
         "tasks_evaluated": 15,
         "uncaught_execution_failures": 1,
         "silent_wrong_id_mappings": 2,

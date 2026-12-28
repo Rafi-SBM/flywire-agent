@@ -6,6 +6,7 @@
 - `datasets list` / `datasets inspect <dataset>` — Show the dataset capability registry and coordinate units.
 - `snapshots list --mode <mode>` — List the materialization snapshots available in a given mode.
 - `resolve` — Run the resolver. Takes `--root-id`, `--cell-type`, `--supervoxel`, `--source-version`, `--version`, `--policy`.
+- `remap <old_table> <new_table>`: Move root IDs from one release to another using two annotation tables. Takes `--ids <file>` or `--root-id`, and `--out` for a CSV. Exits with 4 if any ID could not be mapped.
 - `trace` — Run the tracer (`downstream`, `upstream`, `both`, `common_partners`, `shortest_paths`) with `--hops`, `--min-synapses`, `--top-k`.
 - `type-connectivity` — Run cell-type-aggregated connectivity. Takes `--cell-type`, `--direction`, `--partner-type`, `--min-pair-synapses`, `--min-type-total`, `--top-k-types`, and `--out` for a result + verification JSON.
 - `qc` — Run stratified morphology QC (`--stratify-by cell_type|super_class|global`).

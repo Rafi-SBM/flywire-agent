@@ -1,0 +1,220 @@
+{
+  "experiment": "FlyWire v630 to v783 identifier drift",
+  "source_check_783": {
+    "pairs": 15091983,
+    "pairs_with_equal_counts": 15091983
+  },
+  "id_fate": {
+    "rows_in_v630_table": 128824,
+    "rows_left_out_as_ambiguous": 82,
+    "neurons": 128742,
+    "id_unchanged": 106785,
+    "id_stale": 21957,
+    "stale_and_recovered": 21086,
+    "stale_and_not_recovered": 871,
+    "checks": {
+      "valid_ids_mapped_elsewhere": 0,
+      "moved_neurons_sharing_a_v783_id": 0,
+      "moved_neurons_with_a_nucleus_in_both": 17578,
+      "moved_neurons_whose_nucleus_matches": 17576
+    },
+    "stale_fraction_by_super_class": {
+      "optic": {
+        "neurons": 73656,
+        "stale": 0.1915
+      },
+      "central": {
+        "neurons": 32422,
+        "stale": 0.1143
+      },
+      "sensory": {
+        "neurons": 9708,
+        "stale": 0.1129
+      },
+      "visual_projection": {
+        "neurons": 7851,
+        "stale": 0.2119
+      },
+      "ascending": {
+        "neurons": 2364,
+        "stale": 0.0681
+      },
+      "descending": {
+        "neurons": 1303,
+        "stale": 0.1635
+      },
+      "not_a_neuron": {
+        "neurons": 764,
+        "stale": 1.0
+      },
+      "visual_centrifugal": {
+        "neurons": 494,
+        "stale": 0.4291
+      },
+      "motor": {
+        "neurons": 100,
+        "stale": 0.24
+      },
+      "endocrine": {
+        "neurons": 80,
+        "stale": 0.15
+      }
+    }
+  },
+  "cell_type_joins": {
+    "types_with_2_or_more_neurons": 4515,
+    "all_ids_valid": 2599,
+    "some_ids_missing_result_still_returned": 1673,
+    "all_ids_missing_empty_result": 243
+  },
+  "typed_neurons": 45675,
+  "type_pairs_where_stale_exceeds_mapped": 0,
+  "type_pair_totals": [
+    {
+      "min_synapses": 50,
+      "type_pairs": 54810,
+      "stale": {
+        "median_share_of_v630_count": 0.6364,
+        "changed_over_10pct": 0.669,
+        "changed_over_50pct": 0.3651,
+        "gone": 0.1422
+      },
+      "mapped": {
+        "median_share_of_v630_count": 1.0,
+        "changed_over_10pct": 0.0066,
+        "changed_over_50pct": 0.0002,
+        "gone": 0.0
+      }
+    },
+    {
+      "min_synapses": 100,
+      "type_pairs": 28354,
+      "stale": {
+        "median_share_of_v630_count": 0.6173,
+        "changed_over_10pct": 0.6881,
+        "changed_over_50pct": 0.3735,
+        "gone": 0.1446
+      },
+      "mapped": {
+        "median_share_of_v630_count": 1.0,
+        "changed_over_10pct": 0.0061,
+        "changed_over_50pct": 0.0002,
+        "gone": 0.0
+      }
+    },
+    {
+      "min_synapses": 500,
+      "type_pairs": 3413,
+      "stale": {
+        "median_share_of_v630_count": 0.6693,
+        "changed_over_10pct": 0.7574,
+        "changed_over_50pct": 0.3812,
+        "gone": 0.1635
+      },
+      "mapped": {
+        "median_share_of_v630_count": 1.0,
+        "changed_over_10pct": 0.0056,
+        "changed_over_50pct": 0.0003,
+        "gone": 0.0
+      }
+    }
+  ],
+  "share_of_v630_count": {
+    "min_synapses": 100,
+    "type_pairs": 28354,
+    "bin_centre_percent": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70",
+      "80",
+      "90",
+      "100",
+      "110+"
+    ],
+    "stale": [
+      4197,
+      359,
+      754,
+      1159,
+      2253,
+      3852,
+      2136,
+      1776,
+      2108,
+      1662,
+      8098,
+      0
+    ],
+    "mapped": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      7,
+      51,
+      27783,
+      510
+    ]
+  },
+  "top_partners": {
+    "stale": {
+      "types": 4437,
+      "strongest_partner_changed": 0.302,
+      "no_output_at_all": 247,
+      "mean_top10_overlap": 0.771
+    },
+    "mapped": {
+      "types": 4437,
+      "strongest_partner_changed": 0.0068,
+      "no_output_at_all": 0,
+      "mean_top10_overlap": 0.9951
+    }
+  },
+  "examples": [
+    {
+      "pre": "LPLC2",
+      "post": "DNp01",
+      "pre_ids_valid": "176/210",
+      "post_ids_valid": "2/2",
+      "s630": 1090,
+      "stale": 892,
+      "mapped": 1080
+    },
+    {
+      "pre": "LC4",
+      "post": "DNp01",
+      "pre_ids_valid": "92/104",
+      "post_ids_valid": "2/2",
+      "s630": 813,
+      "stale": 709,
+      "mapped": 805
+    },
+    {
+      "pre": "EPG",
+      "post": "PEN_a(PEN1)",
+      "pre_ids_valid": "42/47",
+      "post_ids_valid": "17/20",
+      "s630": 2862,
+      "stale": 2192,
+      "mapped": 2868
+    },
+    {
+      "pre": "ORN_DA1",
+      "post": "DA1_lPN",
+      "pre_ids_valid": "122/126",
+      "post_ids_valid": "15/15",
+      "s630": 5554,
+      "stale": 5443,
+      "mapped": 5556
+    }
+  ]
+}

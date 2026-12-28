@@ -1,4 +1,4 @@
-"""Reproducibility and provenance engine (the provenance engine)."""
+"""Saved runs: manifest, hashes and replay."""
 
 from flywire_agent.provenance.manifest import (
     build_manifest,

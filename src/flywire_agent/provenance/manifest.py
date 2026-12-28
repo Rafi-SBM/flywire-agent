@@ -144,7 +144,7 @@ def render_markdown_report(
         else f"BIOLOGICAL DATASET ({manifest.dataset.value}, mode={manifest.mode.value})"
     )
     lines = [
-        f"# Circuit Analysis Report — `{manifest.run_id}`",
+        f"# Run `{manifest.run_id}`",
         "",
         f"- **Data Provenance:** {data_banner}",
         f"- **Question:** {plan.question}",
@@ -153,7 +153,7 @@ def render_markdown_report(
         f"- **Resolution Policy:** `{manifest.resolution_policy}`",
         f"- **Execution Mode:** {'Replay' if manifest.is_replay else ('Migration' if manifest.is_migration else 'Primary Query')}",
         "",
-        "## 1. Entity Resolution (the resolver)",
+        "## 1. Neuron IDs",
         "",
         "| Original Input | Status | Resolved Root ID | Confidence | Cell Type | Note |",
         "| :--- | :--- | :--- | :---: | :--- | :--- |",
@@ -169,7 +169,7 @@ def render_markdown_report(
     lines.extend(
         [
             "",
-            "## 2. Circuit Connectivity (the tracer)",
+            "## 2. Connections",
             "",
             "> [!NOTE]",
             "> The edge weights below are anatomical chemical **synapse counts** (`synapse_count`) and predicted neurotransmitters. They are not measured physiological conductances, and they say nothing about causal necessity.",
@@ -195,7 +195,7 @@ def render_markdown_report(
                 f"{edge.synapse_count} | {edge.predicted_nt or '-'} | {np_str} |"
             )
 
-    lines.extend(["", "## 3. Morphological Quality Control (`MorphologyQC`)", ""])
+    lines.extend(["", "## 3. Skeleton checks", ""])
     if qc.results:
         lines.extend(
             [
@@ -212,7 +212,7 @@ def render_markdown_report(
     else:
         lines.append("_No QC results generated._")
 
-    lines.extend(["", "## 4. Independent Verification (the verifier)", ""])
+    lines.extend(["", "## 4. Checks on this result", ""])
     if verification.negative_result_disambiguation:
         lines.append(
             f"- **Negative Result Disambiguation:** `{verification.negative_result_disambiguation}`"
@@ -302,6 +302,28 @@ def _edges_to_parquet(graph: ConnectivityResult, out_path: Path) -> None:
     pq.write_table(table, out_path)
 
 
+def dataset_file_hashes(data_dir: Path | str | None) -> dict[str, Any]:
+    """Hashes of the dataset files, as recorded when they were downloaded and checked.
+
+    Read from ``dataset_manifest.json``. Files are not hashed again on every run (the edge table
+    is 852 MB); a file whose size no longer matches the record is reported as changed.
+    """
+    path = Path(data_dir) / "dataset_manifest.json" if data_dir else None
+    if path is None or not path.exists():
+        return {}
+    out: dict[str, Any] = {}
+    for item in json.loads(path.read_text(encoding="utf-8")).get("artifacts", []):
+        local = path.parent / str(item.get("filename"))
+        if not item.get("verified") or not local.exists():
+            continue
+        out[local.name] = {
+            "sha256": item.get("sha256"),
+            "source": item.get("source_name"),
+            "size_matches_record": local.stat().st_size == item.get("actual_bytes"),
+        }
+    return out
+
+
 def write_artifact_bundle(bundle: PipelineRunBundle, out_dir: Path | str) -> ExecutionManifest:
     """Write all canonical provenance artifacts and embed SHA-256 output hashes."""
     target = Path(out_dir)
@@ -346,8 +368,8 @@ def write_artifact_bundle(bundle: PipelineRunBundle, out_dir: Path | str) -> Exe
         "scene.json": scene_path,
     }
     output_hashes = {name: sha256_file(p) for name, p in artifact_files.items()}
-    artifact_paths = {name: str(p) for name, p in artifact_files.items()}
-    artifact_paths["manifest.json"] = str(manifest_path)
+    # Names only, so a bundle can be moved or shared without carrying local paths.
+    artifact_paths = {name: name for name in (*artifact_files, "manifest.json")}
 
     updated_manifest = bundle.manifest.model_copy(
         update={"output_hashes": output_hashes, "artifact_paths": artifact_paths}

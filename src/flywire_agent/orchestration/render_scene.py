@@ -1,4 +1,4 @@
-"""Typed wrapper tool for scene export."""
+"""Workflow step that builds the Neuroglancer scene."""
 
 from __future__ import annotations
 

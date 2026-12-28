@@ -46,8 +46,11 @@ def _evaluate_silent_wrong_ids(task: BenchmarkTask, resolved_ids: list[int]) -> 
     return sum(1 for rid in resolved_ids if rid not in expected)
 
 
-def run_naive_cave_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
-    """Simulate conventional direct CAVEclient script: no lineage reconciliation, no QC, no verifier."""
+def run_unpinned_lookup_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
+    """Use the given IDs as they are: no version check, no QC, no verifier.
+
+    A stand-in on synthetic data, not a run of CAVEclient.
+    """
     t0 = time.perf_counter()
     plan = task.plan
     adapter = create_adapter(plan.snapshot)
@@ -55,7 +58,7 @@ def run_naive_cave_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
         adapter.validate_snapshot(plan.snapshot)
     except SnapshotUnavailableError as exc:
         return BaselineRunOutcome(
-            method="1_naive_caveclient",
+            method="1_unpinned_lookup",
             task_id=task.task_id,
             uncaught_exception=True,
             exception_message=str(exc),
@@ -88,7 +91,7 @@ def run_naive_cave_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
     # Naive script blindly treats any non-crashing query (even stale ID with 0 rows!) as "OK"
     wrong = len(raw_ids) if task.is_stale_drift_case else _evaluate_silent_wrong_ids(task, raw_ids)
     return BaselineRunOutcome(
-        method="1_naive_caveclient",
+        method="1_unpinned_lookup",
         task_id=task.task_id,
         reported_status="OK_UNVERIFIED",
         resolved_ids=raw_ids,
@@ -101,8 +104,11 @@ def run_naive_cave_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
     )
 
 
-def run_fafbseg_auto_l2_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
-    """Simulate fafbseg.flywire.update_ids default largest-L2-overlap behavior."""
+def run_largest_overlap_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
+    """Always take the candidate with the largest overlap when an ID was split.
+
+    A stand-in on synthetic data for that one rule, not a run of fafbseg.
+    """
     t0 = time.perf_counter()
     plan = task.plan
     adapter = create_adapter(plan.snapshot)
@@ -110,7 +116,7 @@ def run_fafbseg_auto_l2_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
         adapter.validate_snapshot(plan.snapshot)
     except SnapshotUnavailableError as exc:
         return BaselineRunOutcome(
-            method="2_fafbseg_auto_l2",
+            method="2_largest_overlap",
             task_id=task.task_id,
             uncaught_exception=True,
             exception_message=str(exc),
@@ -125,7 +131,6 @@ def run_fafbseg_auto_l2_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
             rid, plan.entities.source_materialization, plan.snapshot.materialization_version
         )
         if lin.candidate_root_ids:
-            # Largest L2 overlap auto-selection (mimics fafbseg update_ids default!)
             best = max(lin.candidate_root_ids, key=lambda c: lin.overlap_scores.get(c, 0.0))
             resolved.append(best)
     if not resolved and plan.entities.cell_types:
@@ -150,7 +155,7 @@ def run_fafbseg_auto_l2_baseline(task: BenchmarkTask) -> BaselineRunOutcome:
 
     wrong = _evaluate_silent_wrong_ids(task, resolved)
     return BaselineRunOutcome(
-        method="2_fafbseg_auto_l2",
+        method="2_largest_overlap",
         task_id=task.task_id,
         reported_status="OK_UNVERIFIED",
         resolved_ids=resolved,

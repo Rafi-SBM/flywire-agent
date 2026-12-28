@@ -1,4 +1,4 @@
-"""Coordinate-validated Neuroglancer state JSON and URL builder (scene export)."""
+"""Build Neuroglancer state and links, with coordinate checks."""
 
 from __future__ import annotations
 

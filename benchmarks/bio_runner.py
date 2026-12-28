@@ -12,9 +12,9 @@ from typing import Any
 from benchmarks.baselines.bio_methods import (
     BioRunOutcome,
     run_deterministic_engine_only,
-    run_fafbseg_style_baseline,
     run_full_verified_pipeline,
     run_independent_direct_query,
+    run_one_hop_lookup_baseline,
     run_orchestrated_bio,
 )
 from benchmarks.bio_queries import BioBenchmarkTask, get_bio_benchmark_tasks
@@ -216,7 +216,7 @@ def run_bio_benchmark(
 
     runners = [
         ("1_independent_direct_static", lambda t: run_independent_direct_query(t, ref)),
-        ("2_fafbseg_style_script", lambda t: run_fafbseg_style_baseline(t, adapter=shared_adapter)),
+        ("2_one_hop_lookup", lambda t: run_one_hop_lookup_baseline(t, adapter=shared_adapter)),
         ("3_deterministic_core_only", lambda t: run_deterministic_engine_only(t, adapter=shared_adapter)),
         ("4_flywire_full_verified", lambda t: run_full_verified_pipeline(t, adapter=shared_adapter)),
         ("5_flywire_orchestrated", lambda t: run_orchestrated_bio(t, adapter=shared_adapter)),
@@ -227,7 +227,7 @@ def run_bio_benchmark(
         "data_origin": "biological_flywire_v783_zenodo_10676866",
         "annotations_tag": "flyconnectome/flywire_annotations@v2.1.0",
         "note": (
-            "Evaluated strictly on real FlyWire v783 data; never combined with synthetic the pilot benchmark. "
+            "Evaluated strictly on real FlyWire v783 data; kept apart from the synthetic benchmark. "
             "Separates agreement with IndependentBioReference (PyArrow/Pandas) from primary literature validation "
             "and invalid-query negative controls."
         ),

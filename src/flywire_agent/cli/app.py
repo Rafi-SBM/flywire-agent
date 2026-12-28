@@ -23,6 +23,7 @@ from flywire_agent.datasets.registry import get_dataset_capability, list_dataset
 from flywire_agent.morphology.qc import MorphologyQC
 from flywire_agent.pipeline import replay_bundle, run_pipeline
 from flywire_agent.provenance.manifest import verify_artifact_bundle
+from flywire_agent.resolution.remap import build_id_map, remap_ids
 from flywire_agent.resolution.resolver import Resolver
 from flywire_agent.schemas.common import (
     DatasetId,
@@ -205,6 +206,33 @@ def resolve(
         raise typer.Exit(code=3)
     if report.has_ambiguities:
         raise typer.Exit(code=2)
+
+
+@app.command()
+def remap(
+    old_table: Path = typer.Argument(..., exists=True, help="Annotation TSV your IDs came from."),
+    new_table: Path = typer.Argument(..., exists=True, help="Annotation TSV of the target release."),
+    ids_file: Path | None = typer.Option(None, "--ids", exists=True, help="Text file, one root ID per line."),
+    root_ids: list[str] = typer.Option([], "--root-id", "-r"),
+    out: Path | None = typer.Option(None, "--out", "-o", help="Write old_id,new_id,status CSV here."),
+) -> None:
+    """Move root IDs from one FlyWire release to another. Public files only, no CAVE token."""
+    wanted = [parse_segment_id(x) for x in root_ids]
+    if ids_file is not None:
+        lines = ids_file.read_text(encoding="utf-8").split()
+        wanted += [parse_segment_id(x.strip(",")) for x in lines if x.strip(",")]
+    id_map = build_id_map(old_table, new_table)
+    result = remap_ids(wanted, id_map) if wanted else id_map
+    counts = {str(k): int(v) for k, v in result["status"].value_counts().items()}
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        result.to_csv(out, index=False)
+    elif wanted:
+        for old, new, status in result.itertuples(index=False):
+            console.print(f"{old} -> {'-' if new is None or new != new else new} ({status})", highlight=False)
+    console.print(", ".join(f"{k}: {v}" for k, v in counts.items()), highlight=False)
+    unresolved = sum(v for k, v in counts.items() if k not in ("unchanged", "moved"))
+    raise typer.Exit(code=4 if unresolved else 0)
 
 
 @app.command()

@@ -15,11 +15,11 @@ Adding policy-driven identifier reconciliation, independent verification, canoni
 ## 3. Sub-hypotheses
 
 1. **$H_{1a}$ (Identifier Reconciliation & Ambiguity Handling):**  
-   Fail-closed policy reconciliation (the resolver) eliminates silent wrong-ID mappings during simulated and historical split/merge drift (target: 0 silent wrong-ID mappings) compared with unpinned queries or default largest-L2-overlap auto-resolution, at the cost of a bounded, explicit human-intervention/quarantine rate on genuinely ambiguous splits.
+   Fail-closed policy reconciliation eliminates silent wrong-ID mappings during simulated and historical split/merge drift (target: 0 silent wrong-ID mappings) compared with unpinned queries or default largest-L2-overlap auto-resolution, at the cost of a bounded, explicit human-intervention/quarantine rate on genuinely ambiguous splits.
 2. **$H_{1b}$ (Independent Verification & Negative-Result Disambiguation):**  
-   An independent verification stage (the verifier) achieves higher detection of silent empty-result errors, snapshot mismatches, pagination truncations, and coordinate-unit mismatches than unverified baseline execution.
+   An independent verification stage achieves higher detection of silent empty-result errors, snapshot mismatches, pagination truncations, and coordinate-unit mismatches than unverified baseline execution.
 3. **$H_{1c}$ (Stratified Morphological QC):**  
-   Cell-type/superclass-stratified topological QC (morphology QC) achieves higher F1 score in identifying synthetic segmentation perturbations (truncations, false merges, orphan fragments) and known FlyWire `outlier_seg` neurons without falsely flagging compact valid cell types (e.g., Kenyon cells) than universal global thresholds.
+   Cell-type/superclass-stratified topological QC achieves higher F1 score in identifying synthetic segmentation perturbations (truncations, false merges, orphan fragments) and known FlyWire `outlier_seg` neurons without falsely flagging compact valid cell types (e.g., Kenyon cells) than universal global thresholds.
 4. **$H_{1d}$ (Typed LLM Orchestration vs. Unconstrained Baseline):**  
    Constraining an optional LLM planner to emit typed query schemas validated by the deterministic core achieves equivalent output determinism and zero fabricated IDs/weights compared with LLM-free CLI execution, while reducing invalid queries compared with unconstrained code-generating baselines.
 

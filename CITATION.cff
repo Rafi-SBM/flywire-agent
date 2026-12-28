@@ -1,44 +1,47 @@
 cff-version: 1.2.0
-title: "flywire-agent: Uncertainty-Aware, Self-Healing and Reproducible Circuit Analysis Across Evolving Connectomes"
-message: "If you use this software in your research, please cite it using the metadata below and also cite the underlying FlyWire/FAFB, CAVE, NAVis, and fafbseg-py publications."
+message: "If you use this software, please cite it, and please also cite the FlyWire data papers listed below."
+title: "flywire-agent: version-aware circuit queries on the FlyWire connectome"
 type: software
 authors:
-  - name: "flywire-agent Contributors"
-version: 0.1.0
-date-released: "2026-12-21"
+  - family-names: Rafi
+    given-names: Shaik Balaji Mahammad
+    website: "https://rafisbm.com"
+version: 0.2.0
+date-released: "2026-12-28"
 license: MIT
+repository-code: "https://github.com/Rafi-SBM/flywire-agent"
+url: "https://rafisbm.com/research/"
 keywords:
   - connectomics
-  - computational neuroscience
   - FlyWire
-  - FAFB
-  - CAVE
+  - Drosophila
   - reproducibility
-  - provenance
+  - data versioning
 references:
   - type: article
     title: "Neuronal wiring diagram of an adult brain"
-    authors:
-      - family-names: Dorkenwald
-        given-names: Sven
+    authors: [{family-names: Dorkenwald, given-names: Sven}, {name: "et al."}]
     journal: Nature
     volume: 634
+    start: 124
+    end: 138
     year: 2024
     doi: 10.1038/s41586-024-07558-y
   - type: article
     title: "Whole-brain annotation and multi-connectome cell typing of Drosophila"
-    authors:
-      - family-names: Schlegel
-        given-names: Philipp
+    authors: [{family-names: Schlegel, given-names: Philipp}, {name: "et al."}]
     journal: Nature
     volume: 634
+    start: 139
+    end: 152
     year: 2024
     doi: 10.1038/s41586-024-07686-5
   - type: article
-    title: "CAVE: Connectome Annotation Versioning Engine"
-    authors:
-      - family-names: Dorkenwald
-        given-names: Sven
-    journal: Nature Methods
-    year: 2025
-    doi: 10.1038/s41592-024-02426-z
+    title: "A Drosophila computational brain model reveals sensorimotor processing"
+    authors: [{family-names: Shiu, given-names: Philip K.}, {name: "et al."}]
+    journal: Nature
+    volume: 634
+    start: 210
+    end: 219
+    year: 2024
+    doi: 10.1038/s41586-024-07763-9

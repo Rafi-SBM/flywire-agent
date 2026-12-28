@@ -1,8 +1,13 @@
-# Offline CI configuration for future use (not triggered automatically).
-name: flywire-agent-offline-qa
+name: tests
 
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   offline-qa:
@@ -12,5 +17,5 @@ jobs:
       - uses: astral-sh/setup-uv@v3
       - run: uv sync --python 3.11 --extra dev --extra llm
       - run: uv run ruff check .
-      - run: uv run mypy src circuitbench
+      - run: uv run mypy src benchmarks
       - run: uv run pytest -m "not live"

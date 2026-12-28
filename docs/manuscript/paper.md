@@ -1,56 +1,76 @@
-# Research Manuscript Draft: Reliable, Reproducible Circuit Analysis Across Evolving Connectomes
+# Old neuron IDs, not proofreading, explain most apparent wiring change between two FlyWire releases
 
-> [!IMPORTANT]
-> **Status:** Research manuscript (`v0.3`, written after the main empirical work). The synthetic, offline, biological static-release (`v783`), morphological-validation, and blocked live-CAVE results are kept strictly separate and checked against the repository's execution artifacts. This draft has **not** been peer reviewed, is **not** biological whole-brain emulation, and leaves out live CAVE production validation until the user supplies credentials.
+Shaik Balaji Mahammad Rafi
 
-## 1. Abstract
-Large EM connectomes such as FlyWire (FAFB `v783`) keep changing as proofreading continues, which causes identifier drift, split/merge ambiguity, skeleton-fragmentation artifacts, and undocumented snapshot mismatches. We present `flywire-agent`, an open-source, read-only framework that ties together policy-driven identifier reconciliation (the resolver), deterministic bounded circuit traversal (the tracer), stratified and multimodal morphological QC (morphology QC / `MultimodalNeuronQC`), SHA-256 provenance manifests (the provenance bundle), an independent post-execution verifier (`IndependentVerifier`), coordinate-validated Neuroglancer export (scene export), and an optional schema-constrained LangGraph orchestration layer. We evaluated it on pinned FlyWire `v783` (`16,847,997` verified edges across `139,255` neurons, and `160` real GCS `mip_1` skeletons split into disjoint `n=80` calibration and `n=80` held-out sets) and on the 15-task synthetic drift suite (the pilot benchmark). Three results stand out. First, `flywire-agent` produces no silent wrong-ID mappings (`0` vs `3` in naive baselines), reaches `1.0000` edge-weight agreement (`0` missing / `0` extra edges), and rejects every invalid control (`2/2` vs `0/2` for an unverified `fafbseg`-style script) across all 16 biological queries in the biological benchmark. Second, NAVis 5 um MST skeleton healing cuts false-positive fragmentation flags on valid neurons from `50.0%` to `0.0%` (`n=160`), but at the same time collapses raw component recall on real `outlier_seg` neurons from `76.0%` to `0.0%`. Third, with no `status` label leakage, single-modality morphological rules reach only `0.04–0.20` blind held-out recall (`F1 = 0.069–0.278`), whereas a balanced L2 logistic regression over 16 non-target geometric and topological features lifts blind recall to `0.8800` (`F1 = 0.6667`, `FPR = 0.3455`). That last result is the argument for statistical triage plus human review, not autonomous proof that a reconstruction is correct.
+Working draft 0.4, 28 December 2026. Not peer reviewed. Code and results: [github.com/Rafi-SBM/flywire-agent](https://github.com/Rafi-SBM/flywire-agent)
 
-## 2. Introduction & 3. Scientific Background
-Summarises FAFB EM acquisition [Zheng et al., 2018], the FlyWire `v783` whole-brain reconstruction [Dorkenwald et al., 2024; Schlegel et al., 2024], synaptic neurotransmitter classification [Eckstein et al., 2024], ChunkedGraph version dynamics [Dorkenwald et al., 2025], and connectome-constrained brain modelling [Shiu et al., 2024; Lappalainen et al., 2024]. Full bibliography in [references.bib](../research/references.bib).
+## Abstract
 
-## 4. Related Work & Precise Differentiation
-- **What we reuse:** `CAVEclient`, `fafbseg-py`, `NAVis` (`TreeNeuron`, MST healing, Strahler index), `flybrains`, DuckDB/PyArrow, and the open Zenodo/GitHub releases (`10676866`, `flywire_annotations@v2.1.0`).
-- **Adjacent projects:** `Coda` (`coda.science`) gives visual query tools, R/Python export, and MCP/AI assistance; `NEURD` [Celii et al., 2025] targets 3D surface-mesh proofreading in mammalian connectomes; `natverse` provides morphological and bridging workflows.
-- **What is actually new here:** (1) a `fail_closed` default that quarantines ambiguous one-to-many splits instead of silently taking the largest-L2-overlap candidate; (2) a decoupled `IndependentVerifier` that enforces schema and filter checks and disambiguates negative results (`genuine_zero_connectivity` vs unresolved IDs, snapshots, or pagination truncation); (3) cryptographic replay-vs-migration manifests (`plan_hash_sha256`, `verify_artifact_bundle`); and (4) a measurement of how much skeleton healing masks real defects, and where rule-based detection gives way to statistical detection, on real biological `v783` `outlier_seg` neurons.
+Neurons in the FlyWire connectome are identified by root IDs, and a root ID changes whenever its neuron is edited. IDs saved from one release are therefore partly invalid in the next. A join against the new release does not report this. It returns fewer rows. I measured the effect between two public releases, 630 and 783. Of 128,742 annotated entries, 17.1% had an ID that no longer exists. For 28,354 connections between cell types with at least 100 synapses in both releases, using the old IDs made 68.8% differ from their v630 count by more than 10%, and 14.5% disappear. After mapping the IDs through their anchor supervoxels, 0.6% differed by more than 10% and none disappeared. The strongest downstream partner type changed for 30.2% of types with old IDs and for 0.7% with mapped IDs. Wiring between cell types was almost the same in both releases. Nearly all of the change that a naive re-run reports is an identifier error. I also describe a small tool that maps ID lists between releases without authenticated access.
 
-## 5. Research Question & 6. Hypotheses
-Asks whether explicit identifier reconciliation, deterministic bounded execution, independent verification, and uncertainty-aware QC cut silent analysis failures and improve reproducibility compared with conventional scripts on evolving connectomes ([hypotheses.md](../research/hypotheses.md)).
+## 1. Introduction
 
-## 7. System Architecture & 8. Experimental Methodology
-See [ARCHITECTURE.md](../ARCHITECTURE.md), [PHASE_24_DATASET_VERIFICATION.md](../VALIDATION.md), and [BIOLOGICAL_CIRCUIT_SPEC.md](../research/BIOLOGICAL_CIRCUIT_SPEC.md).
+Large electron microscopy connectomes are edited after they are published. FlyWire, the connectome of an adult female *Drosophila* brain, has two widely used public releases, materialization 630 (2023) and 783 (2024) [1, 2]. CAVE, the system behind it, gives every edited neuron a new root ID and keeps the history of edits [3]. Its documentation and the `fafbseg` package tell users to update IDs, and `fafbseg.flywire.update_ids` does it.
 
-## 9. Real Biological the biological benchmark Results (`FlyWire v783`, n=18)
-Run directly against the verified Zenodo `10676866` `proofread_connections_783.feather` (`852,022,274` bytes, `md5:f48f972d262323a102aed49af1396b8a`, `16,847,997` neuron-neuropil edges), which aligns 100% (`138,639/138,639` roots) with `flywire_annotations@v2.1.0` (`139,255` proofread neurons) (experiments/results/bio_benchmark/bio_results.json)):
+Many analyses still start from a file of IDs. If that file is one release old, each stale ID fails to match and its row is dropped. The result looks normal. The question here is how large the resulting error is, and whether it can be told apart from real change in the reconstruction.
 
-| Method | Bio Edge Agree (`n=16`) | Top-$k$ Precision / Recall / F1 | Missing / Extra Edges | Invalid Controls Rejected (`n=2`) | False Successes | Provenance | Bio Latency p50 / p95 (ms) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `1_independent_direct_static` | `1.0000` | `1.00 / 1.00 / 1.00` | `0 / 0` | `2 / 2` | `0` | `0.00` | `243.29 / 769.96` |
-| `2_fafbseg_style_script` | `0.8750` | `0.7103 / 0.8728 / 0.7670` | `20 / 50` | `0 / 2` | `1` | `0.00` | `49.25 / 103.07` |
-| `3_deterministic_core_only` | `1.0000` | `1.00 / 1.00 / 1.00` | `0 / 0` | `2 / 2` | `0` | `0.00` | `89.04 / 172.77` |
-| `4_flywire_full_verified` | `1.0000` | `1.00 / 1.00 / 1.00` | `0 / 0` | `2 / 2` | `0` | `1.00` | `237.19 / 22206.58` |
-| `5_flywire_orchestrated` | `1.0000` | `1.00 / 1.00 / 1.00` | `0 / 0` | `2 / 2` | `0` | `1.00` | `268.21 / 23307.22` |
+Related work asks a different question. Yad and Nabila [4] compare nine reconstructions of the fly head-direction circuit and show that reconstruction choices change the behaviour of network models built on them. That is about real differences between wiring diagrams. This note is about an error that appears when the wiring is the same. I did not find a published measurement of it for these two releases, but my search was not exhaustive.
 
-**Reference agreement is not literature sensitivity (a negative finding):** `4_flywire_full_verified` agreed `100%` (`1.0000` F1) with the independent PyArrow/Pandas reference under identical traversal semantics, but top-25 retrieval of published members reached only `0.3333` (`1/3`). `LC4 -> DNp01` (`720575940633580384 -> 720575940622838154`, `14` synapses) ranked inside `top_k=25` (`BIO01`), whereas `9/10` sampled `LPLC2` neurons synapsed onto `DNp01` at `2–8` synapses per individual pair (`48` synapses total) and were pushed below stronger partners (`16–65` syn) by unaggregated `top_k=25` ranking (`BIO02`, `BIO03`). Cell-type aggregation addresses this case directly.
+## 2. Data and method
 
-## 10. Morphological & Multimodal QC Results (`n=160` Real `v783` Skeletons + Separate `n=32` Perturbations)
-Across disjoint calibration (`n=80`) and held-out (`n=80`) populations from `flywire_v141_m783`, with FAFB `(4, 4, 40)` nm voxel soma coordinates scaled cleanly to nanometres and `proofread_connections_783.feather` degrees enabled (experiments/results/morphology_validation.json)):
-1. **The healing trade-off (`n=160`):** Unhealed `skeletons_mip_1` have `5.41` mean components (`50.0%` normal/bio FPR at `comp > 2`). NAVis `5 um` MST healing removes the false positives (`0.0%` FPR) but drops component-based `outlier_seg` recall from `76.0%` (`raw`) to `26.0%` (`1 um`) to `0.0%` (`5 um`).
-2. **Blind held-out performance (`n=80`, no `status` leakage):** Hand-tuned single-modality thresholds give low recall (`0_frozen_phase19`: `0.08` recall, `F1=0.1379`; `1_nontarget_metadata`: `0.20` recall, `F1=0.2778`; `2_topology_only`: `0.08` recall, `F1=0.1429`; `3_geometry_only`: `0.04` recall, `F1=0.0690`). Adding Modality 8 (`connectivity_consistency`) cut multimodal abstentions from `28.75%` to `6.25%` (`5/80`) at `0.00%` FPR. A leakage-free balanced L2 logistic regression over 16 skeleton features reached **`0.8800` recall** (`TP=22, FP=19, FN=3, TN=36`, `F1=0.6667`, `FPR=0.3455`).
-3. **Separate controlled perturbations (`n=32`):** Truncations and multi-component orphan cuts on real held-out normal skeletons gave `TP=16, FP=2, FN=0, TN=14` (`F1=0.9412`, `Recall=1.0000`), kept strictly apart from the biological `outlier_seg` claims.
+Annotations: `flywire_annotations` v1.1.0 (root IDs at 630) and v2.1.0 (root IDs at 783) [2]. Edges: neuron-to-neuron synapse counts for 630 and 783 distributed with Shiu et al. [5].
 
-## 11. Ablations, Investigator Workflow, & Reproducibility
-- **Verifier ablation on the biological benchmark:** Adding `IndependentVerifier` + morphology QC + the provenance bundle + scene export costs `148.15 ms` of median latency (`89.04 -> 237.19 ms`) and raises provenance completeness from `0.0` to `1.0`.
-- **Synthetic drift ablations (the pilot benchmark):** Reconfirmed `fail_closed` vs `largest_l2_diagnostic` split handling, stratified `super_class` QC (`F1=1.00` vs `0.75` global), deterministic replay vs `v810` migration divergence, and `100%` deterministic/orchestrated edge parity (experiments/results/bio_baselines_and_ablations.json)).
-- **End-to-end workflow:** The full `LC4 -> DNp01` bundle verified its cryptographic hashes, replayed exactly from a cold cache (`25==25`), flagged `DNp01`'s 22 unhealed components transparently as `SUCCESS_WITH_WARNINGS`, exported a valid `gs://flywire_v141_m783` Neuroglancer scene, and cleanly rejected invalid IDs, splits, and unsupported cleft filters as `FAILED`/`AMBIGUOUS`.
-- **Reproducibility and QA:** `ruff` (0 errors), `mypy` (0 errors, 48 files), `pytest -v` (`50 passed, 1 skipped`), a fresh isolated `uv.lock` venv (`50 passed, 1 deselected`, `188` packages), and 7/7 adversarial checks passed.
+Each annotated neuron has an anchor point and the ID of the supervoxel under it. Supervoxels are fixed, so a supervoxel that appears in both tables links the old root ID to the new one. An ID that is still valid maps to itself. 82 rows sharing an ID or supervoxel with another row were left out.
 
-## 12. Limitations, Threats to Validity, and Future Work
-1. **Live CAVE validation is blocked:** Production `flywire_fafb_production` snapshot and lineage verification is **blocked** until the user configures CAVE credentials ([VALIDATION.md](../VALIDATION.md)).
-2. **Modality 7 (`synaptic_spatial_distribution`) is not loaded locally:** It needs the optional 9.49 GB `flywire_synapses_783.feather` table, which stays gated under local storage limits.
-3. **Limits on statistical generalisation:** the biological benchmark covers `n=18` targeted queries, the pilot benchmark covers `n=15` synthetic/excerpt cases, and held-out morphology covers `n=80` skeletons. Report Wilson confidence intervals and don't over-generalise past them.
-4. **Anatomy is not function:** Chemical synapse counts do not measure electrical synapses, physiological conductances, or causal behaviour.
-5. **Future work:** Multi-connectome adapters (`BANC`, `FANC`, `MaleCNS`, `MICrONS`), live CAVE split/merge validation once credentials are configured, and NBLAST/mesh-feature integration (`NEURD`) to close the `0.3455` blind morphology FPR gap.
+Neurons were labelled with their v630 cell type, or hemibrain type if no cell type was given. 45,675 neurons had a label. Synapses were summed for each ordered pair of types in three ways: old IDs on v630 edges, old IDs on v783 edges, mapped IDs on v783 edges. The labels were the same each time.
 
-## 13. References
-See [references.bib](../research/references.bib).
+## 3. Results
+
+21,957 IDs (17.1%) were stale. Without 764 objects labelled `not_a_neuron`, the share is 16.6%. The mapping recovered 21,086 of them (96.0%).
+
+Table 1. Change since v630 seen in a re-run on v783, for 28,354 type-to-type connections.
+
+| | Old IDs | Mapped IDs |
+| :--- | ---: | ---: |
+| Median synapse count, share of v630 | 0.62 | 1.00 |
+| Changed by more than 10% | 68.8% | 0.6% |
+| Changed by more than 50% | 37.3% | 0.02% |
+| Gone | 14.5% | 0% |
+| Strongest partner type differs (4,437 types) | 30.2% | 0.7% |
+
+![Figure 1](../figures/version_drift.svg)
+
+Figure 1. Synapses counted on v783 as a share of the v630 count.
+
+The error is larger than the share of stale IDs because edits follow size. Among typed neurons, 26% of the top tenth by output synapses had a new ID, 21% of the top quarter, and 11% of the rest. The top quarter makes 75% of the output synapses.
+
+Of 4,515 types with at least two neurons, 2,599 kept all IDs, 243 lost all, and 1,673 lost some. Only the 243 give an empty result that a user might notice.
+
+## 4. Checks
+
+The v783 edges were compared with the official release on Zenodo [6]: all 15,091,983 pairs are equal. Nucleus IDs were not used for the mapping. They are present in both tables for 17,578 of the moved neurons and agree for 17,576. The totals were computed a second time with separate code and agreed. With thresholds of 50 and 500 synapses instead of 100, old IDs changed 66.9% and 75.7% of connections by more than 10%.
+
+## 5. Discussion
+
+Someone who re-runs an old analysis on v783 with old IDs would conclude that the connectome was rewired. It was not. For type-level questions, results from v630 mostly carry over to v783 once the IDs are mapped.
+
+Three cheap habits prevent the error. Store the release number next to every list of IDs. Store the supervoxel ID as well, because it survives edits. Count how many IDs matched before using the result, and stop if some did not.
+
+A second problem appeared during this work. Root IDs have 18 digits and do not fit in a double. A left join in pandas turned an integer column into floats and rounded 105,895 IDs without a warning. A check that valid IDs map to themselves caught it.
+
+## 6. Limitations
+
+This covers two releases of one brain. Only labelled neurons enter the connection totals, and only 12% of optic lobe neurons had a label in v630. The mapping finds the neuron at the anchor point and cannot say whether an edit was a split or a merge. Types with one or two neurons lose half or all of their count when one ID breaks. Synapse counts describe anatomy and not function.
+
+## 7. The tool
+
+`flywire-agent remap` maps a list of IDs between two public annotation tables and marks each one as unchanged, moved, not found, ambiguous or unknown. It never chooses between candidates. It covers less than CAVE, and it works without an account. The rest of the package is described in the [repository](../../README.md), and its own tests in [VALIDATION.md](../VALIDATION.md).
+
+## References
+
+1. Dorkenwald S, et al. Neuronal wiring diagram of an adult brain. *Nature* 634, 124-138 (2024). [doi:10.1038/s41586-024-07558-y](https://doi.org/10.1038/s41586-024-07558-y)
+2. Schlegel P, et al. Whole-brain annotation and multi-connectome cell typing of *Drosophila*. *Nature* 634, 139-152 (2024). [doi:10.1038/s41586-024-07686-5](https://doi.org/10.1038/s41586-024-07686-5)
+3. Dorkenwald S, et al. CAVE: Connectome Annotation Versioning Engine. *Nature Methods* 22, 1112-1120 (2025). [doi:10.1038/s41592-024-02426-z](https://doi.org/10.1038/s41592-024-02426-z)
+4. Yad MAA, Nabila NT. Predictable drift and limits of stability prediction in connectome-constrained models of the fly compass. arXiv:2610.29205 (2026). [arxiv.org/abs/2610.29205](https://arxiv.org/abs/2610.29205)
+5. Shiu PK, et al. A *Drosophila* computational brain model reveals sensorimotor processing. *Nature* 634, 210-219 (2024). [doi:10.1038/s41586-024-07763-9](https://doi.org/10.1038/s41586-024-07763-9)
+6. FlyWire Consortium. FlyWire whole-brain connectome connectivity data, version 783. Zenodo (2024). [doi:10.5281/zenodo.10676866](https://doi.org/10.5281/zenodo.10676866)

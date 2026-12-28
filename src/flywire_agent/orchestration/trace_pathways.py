@@ -1,4 +1,4 @@
-"""Typed wrapper tool for the tracer."""
+"""Workflow step that runs the tracer."""
 
 from __future__ import annotations
 

@@ -1,19 +1,13 @@
-"""Cell-type-aggregated connectivity analysis (``cell-type aggregation``).
+"""Connectivity summed by cell type.
 
-Closes the distributed-weak-pathway gap documented in ``KNOWN_LIMITATIONS.md`` (#5): per-pair
-``top_k`` pruning in :class:`~flywire_agent.connectivity.tracer.Tracer` silently drops
-connections such as ``LPLC2 -> DNp01`` that carry only a few synapses per individual cell pair but
-form a strong pathway once summed across every constituent neuron of each cell type.
+:class:`~flywire_agent.connectivity.tracer.Tracer` ranks neuron-to-neuron pairs and keeps
+``top_k`` of them *in total*, not per neuron. With many seed neurons, a pathway made of many
+small connections falls out of that list. This module keeps every pair and only ranks after
+summing by type, so such pathways stay visible.
 
-The analyzer keeps every connected pair above ``min_pair_synapses`` (default ``1``) and applies
-thresholding and ranking only at the type-to-type level. A decoupled verifier independently
-re-queries the adapter and re-derives the aggregated sums, consistent with the project's
-execution/verification separation.
-
-Neuron type labels are resolved from annotations under a configurable field policy. In FlyWire
-v783 some types are labelled only under ``hemibrain_type`` (e.g. ``LPLC2``, 210 neurons) while
-others sit under ``cell_type`` (e.g. ``DNp01``); the default ``auto`` policy coalesces
-``cell_type`` then ``hemibrain_type`` so both sides of such a pathway resolve consistently.
+Labels come from the annotation table. FlyWire v783 (annotations v2.1.0) names some types only
+in ``hemibrain_type`` (LPLC2) and others in ``cell_type`` (DNp01). The default ``auto`` uses
+``cell_type`` and falls back to ``hemibrain_type``.
 """
 
 from __future__ import annotations
@@ -277,12 +271,43 @@ class CellTypeConnectivityAnalyzer:
 
 
 class IndependentTypeAggregationVerifier:
-    """Post-execution verifier that independently re-derives type-aggregated sums.
+    """Recounts the type totals with its own code and compares.
 
-    Decoupled from :class:`CellTypeConnectivityAnalyzer`: it re-queries the adapter and recomputes
-    the per-type totals and labels from scratch, then checks the reported result against those
-    invariants.
+    It asks the adapter for the same edges and annotations again, but the label lookup and the
+    tally below are written separately from the analyzer, so a mistake in ``_aggregate`` or
+    ``_build_label_map`` shows up here as a mismatch. It does share the adapter, so it cannot
+    catch a fault in how the adapter reads the file.
     """
+
+    @staticmethod
+    def _recount(
+        adapter: ConnectomeAdapter,
+        rows: list[dict[str, Any]],
+        spec: TypeAggregationSpec,
+        context: SnapshotContext,
+    ) -> dict[tuple[str, str], tuple[int, int]]:
+        ids = sorted({int(r[k]) for r in rows for k in ("pre_root_id", "post_root_id")})
+        columns = ["cell_type", "hemibrain_type"] if spec.type_field == "auto" else [spec.type_field]
+        names: dict[int, str] = {}
+        if ids:
+            for ann in adapter.query_annotations(EntityQuerySpec(root_ids=ids), context):
+                found = [str(ann[c]) for c in columns if ann.get(c) and str(ann[c]).strip()]
+                if found:
+                    names[int(ann["root_id"])] = found[0]
+        weights: dict[tuple[int, int], int] = {}
+        for r in rows:
+            pair = (int(r["pre_root_id"]), int(r["post_root_id"]))
+            weights[pair] = weights.get(pair, 0) + int(r["syn_count"])
+        partner_side = 1 if spec.direction == "downstream" else 0
+        wanted = spec.restrict_partner_cell_types
+        tally: dict[tuple[str, str], tuple[int, int]] = {}
+        for pair, weight in weights.items():
+            types = tuple(names.get(n, spec.group_unannotated_as) for n in pair)
+            if weight <= 0 or (wanted and types[partner_side] not in wanted):
+                continue
+            total, pairs = tally.get((types[0], types[1]), (0, 0))
+            tally[(types[0], types[1])] = (total + weight, pairs + 1)
+        return tally
 
     def verify(
         self,
@@ -303,30 +328,17 @@ class IndependentTypeAggregationVerifier:
             neurotransmitters=spec.neurotransmitters or None,
             limit=spec.max_underlying_pairs,
         )
-        partner_ids = [
-            int(r["post_root_id"]) if spec.direction == "downstream" else int(r["pre_root_id"])
-            for r in rows
-        ]
-        label_map = _build_label_map(
-            adapter, result.resolved_seed_neurons + partner_ids, spec, context
-        )
-        rederived, _, _ = _aggregate(rows, label_map, spec)
-        recomputed = {(e.pre_cell_type, e.post_cell_type): e for e in rederived}
+        recount = self._recount(adapter, rows, spec, context)
 
         # 1. Sum consistency: every reported total matches independent re-derivation.
         sum_mismatches = [
             {
                 "edge": f"{e.pre_cell_type}->{e.post_cell_type}",
                 "reported": e.total_synapses,
-                "recomputed": getattr(
-                    recomputed.get((e.pre_cell_type, e.post_cell_type)), "total_synapses", None
-                ),
+                "recomputed": recount.get((e.pre_cell_type, e.post_cell_type), (0, 0))[0],
             }
             for e in result.edges
-            if getattr(
-                recomputed.get((e.pre_cell_type, e.post_cell_type)), "total_synapses", None
-            )
-            != e.total_synapses
+            if recount.get((e.pre_cell_type, e.post_cell_type), (0, 0))[0] != e.total_synapses
         ]
         checks.append(
             VerificationCheck(
@@ -346,10 +358,7 @@ class IndependentTypeAggregationVerifier:
         pair_mismatches = [
             f"{e.pre_cell_type}->{e.post_cell_type}"
             for e in result.edges
-            if getattr(
-                recomputed.get((e.pre_cell_type, e.post_cell_type)), "connected_pair_count", None
-            )
-            != e.connected_pair_count
+            if recount.get((e.pre_cell_type, e.post_cell_type), (0, 0))[1] != e.connected_pair_count
         ]
         checks.append(
             VerificationCheck(

@@ -15,6 +15,7 @@ from flywire_agent.datasets.errors import SnapshotUnavailableError
 from flywire_agent.morphology.qc import MorphologyQC
 from flywire_agent.provenance.manifest import (
     build_manifest,
+    dataset_file_hashes,
     render_markdown_report,
     verify_artifact_bundle,
     write_artifact_bundle,
@@ -143,7 +144,10 @@ def run_pipeline(
         replay_requires_local_archive=replay_needs_archive,
     )
 
-    # Independent Verification Engine
+    prelim_manifest = prelim_manifest.model_copy(
+        update={"table_versions": dataset_file_hashes(static_dir or active_snapshot.archive_path)}
+    )
+
     verifier = IndependentVerifier()
     verification = verifier.verify(
         plan=plan,

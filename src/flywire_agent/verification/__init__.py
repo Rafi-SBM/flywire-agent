@@ -1,4 +1,4 @@
-"""Independent post-execution verification engine (the verifier)."""
+"""Checks that run after a query, on its output."""
 
 from __future__ import annotations
 

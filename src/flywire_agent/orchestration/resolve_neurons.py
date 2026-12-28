@@ -1,4 +1,4 @@
-"""Typed wrapper tool for the resolver."""
+"""Workflow step that resolves neuron IDs."""
 
 from __future__ import annotations
 
@@ -15,5 +15,5 @@ def resolve_neurons(
     context: SnapshotContext,
     policy: ResolutionPolicy,
 ) -> ResolutionReport:
-    """Resolve neuron identifiers using version-aware the resolver."""
+    """Resolve neuron IDs for the requested release."""
     return Resolver(adapter).resolve(entities, context, policy)

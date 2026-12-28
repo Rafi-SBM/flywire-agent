@@ -80,3 +80,13 @@ def test_historical_snapshot_unavailable_never_falls_back() -> None:
     adapter = create_adapter(ctx)
     with pytest.raises(SnapshotUnavailableError):
         adapter.validate_snapshot(ctx)
+
+
+def test_saved_runs_in_the_repository_still_verify() -> None:
+    """Editing a saved report by hand breaks its recorded hash. This has happened once."""
+    root = Path(__file__).resolve().parents[2] / "experiments" / "results"
+    bundles = [m.parent for m in root.rglob("manifest.json")]
+    assert bundles
+    for bundle in bundles:
+        ok, issues = verify_artifact_bundle(bundle)
+        assert ok, f"{bundle.name}: {issues}"

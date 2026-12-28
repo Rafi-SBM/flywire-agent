@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+title: "flywire-agent: Uncertainty-Aware, Self-Healing and Reproducible Circuit Analysis Across Evolving Connectomes"
+message: "If you use this software in your research, please cite it using the metadata below and also cite the underlying FlyWire/FAFB, CAVE, NAVis, and fafbseg-py publications."
+type: software
+authors:
+  - name: "flywire-agent Contributors"
+version: 0.1.0
+date-released: "2026-12-21"
+license: MIT
+keywords:
+  - connectomics
+  - computational neuroscience
+  - FlyWire
+  - FAFB
+  - CAVE
+  - reproducibility
+  - provenance
+references:
+  - type: article
+    title: "Neuronal wiring diagram of an adult brain"
+    authors:
+      - family-names: Dorkenwald
+        given-names: Sven
+    journal: Nature
+    volume: 634
+    year: 2024
+    doi: 10.1038/s41586-024-07558-y
+  - type: article
+    title: "Whole-brain annotation and multi-connectome cell typing of Drosophila"
+    authors:
+      - family-names: Schlegel
+        given-names: Philipp
+    journal: Nature
+    volume: 634
+    year: 2024
+    doi: 10.1038/s41586-024-07686-5
+  - type: article
+    title: "CAVE: Connectome Annotation Versioning Engine"
+    authors:
+      - family-names: Dorkenwald
+        given-names: Sven
+    journal: Nature Methods
+    year: 2025
+    doi: 10.1038/s41592-024-02426-z

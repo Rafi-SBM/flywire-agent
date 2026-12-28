@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flywire-agent"
+version = "0.1.0"
+description = "Uncertainty-aware, self-healing, and reproducible circuit analysis across evolving connectomes."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.14"
+authors = [
+    { name = "flywire-agent Contributors" }
+]
+keywords = [
+    "connectomics",
+    "neuroscience",
+    "flywire",
+    "fafb",
+    "cave",
+    "reproducibility",
+    "provenance",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "pydantic>=2.7.0,<3.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "scipy>=1.12.0",
+    "pandas>=2.2.0",
+    "pyarrow>=15.0.0",
+    "duckdb>=1.0.0",
+    "networkx>=3.2.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "httpx>=0.27.0",
+    "navis>=1.7.0",
+    "caveclient>=5.20.0",
+    "fafbseg>=3.0.0",
+    "flybrains>=0.2.11",
+]
+
+[project.optional-dependencies]
+llm = [
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+]
+ui = [
+    "streamlit>=1.38.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "hypothesis>=6.100.0",
+    "ruff>=0.6.0",
+    "mypy>=1.10.0",
+    "pandas-stubs>=2.2.0",
+]
+
+[project.scripts]
+flywire-agent = "flywire_agent.cli.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flywire_agent", "benchmarks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-markers"
+markers = [
+    "live: requires live network/CAVE credentials (deselected by default)",
+    "slow: slow integration or benchmark test",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "benchmarks", "tests", "experiments"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/flywire_agent/cli/app.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_unused_configs = true
+warn_return_any = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+mypy_path = ["src", "."]

@@ -25,6 +25,8 @@ data/
 cache/
 *.feather
 *.parquet
+# small tables that belong to the saved example runs
+!experiments/results/replay_exp/**/*.parquet
 *.npy
 *.npz
 *.h5

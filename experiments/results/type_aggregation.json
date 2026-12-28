@@ -1,50 +1,20 @@
 {
-  "phase": 33,
-  "status": "COMPLETED",
-  "snapshot": "v783-static",
-  "seed_counts": {
-    "LPLC2": 210,
-    "DNp01": 2
-  },
-  "standard_circuittrace": {
-    "min_synapses": 5,
-    "top_k": 25,
-    "returned_edges": 25,
-    "candidate_edges": 3931,
-    "truncated_by_top_k": true,
-    "recovers_lplc2_to_dnp01": false,
-    "lplc2_to_dnp01_edges_returned": 0,
-    "seconds": 1.836
-  },
-  "circuittypes_aggregation": {
-    "verification_status": "SUCCESS",
-    "lplc2_to_dnp01": {
-      "pre_cell_type": "LPLC2",
-      "post_cell_type": "DNp01",
-      "total_synapses": 1080,
-      "connected_pair_count": 189,
-      "distinct_pre_neurons": 189,
-      "distinct_post_neurons": 2,
-      "mean_synapses_per_connected_pair": 5.714286,
-      "max_single_pair_synapses": 16,
-      "neuropil_breakdown": {
-        "AVLP_R": 21,
-        "PVLP_L": 458,
-        "PVLP_R": 601
-      },
-      "dominant_nt": "acetylcholine",
-      "dominant_nt_fraction": 1.0,
-      "weight_assumption_note": "Type-aggregated anatomical chemical synapse count across all constituent neuron pairs; not a physiological conductance, per-cell weight, or electrical gap junction."
+  "seed_neurons": 210,
+  "min_synapses": 5,
+  "top_k": 25,
+  "lplc2_to_dnp01": {
+    "top_k_over_the_whole_query": {
+      "pairs": 0,
+      "synapses": 0
     },
-    "unannotated_partner_neurons": 0,
-    "seconds": 0.315,
-    "verification_checks": {
-      "type_aggregation_sum_consistency": true,
-      "type_aggregation_pair_count_consistency": true,
-      "type_aggregation_invariants": true,
-      "type_aggregation_deterministic_ordering": true,
-      "type_aggregation_completeness": true
+    "top_k_for_each_neuron": {
+      "pairs": 98,
+      "synapses": 839
+    },
+    "summed_by_cell_type": {
+      "pairs": 189,
+      "synapses": 1080
     }
   },
-  "gap_closed": true
+  "recount": "SUCCESS"
 }

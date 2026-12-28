@@ -1,6 +1,6 @@
 # Old neuron IDs, not proofreading, explain most apparent wiring change between two FlyWire releases
 
-Shaik Balaji Mahammad Rafi
+Rafi.S.B.M
 
 Working draft 0.4, 28 December 2026. Not peer reviewed. Code and results: [github.com/Rafi-SBM/flywire-agent](https://github.com/Rafi-SBM/flywire-agent)
 

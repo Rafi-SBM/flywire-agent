@@ -3,8 +3,7 @@ message: "If you use this software, please cite it, and please also cite the Fly
 title: "flywire-agent: version-aware circuit queries on the FlyWire connectome"
 type: software
 authors:
-  - family-names: Rafi
-    given-names: Shaik Balaji Mahammad
+  - name: "Rafi.S.B.M"
     website: "https://rafisbm.com"
 version: 0.2.0
 date-released: "2026-12-28"

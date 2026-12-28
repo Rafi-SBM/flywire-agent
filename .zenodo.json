@@ -2,7 +2,7 @@
   "title": "flywire-agent: version-aware circuit queries on the FlyWire connectome",
   "upload_type": "software",
   "description": "<p>Read-only circuit queries on public FlyWire data that check neuron IDs against the release being queried, recount their own results, and save what is needed to run them again. Includes a tool to move neuron ID lists between FlyWire releases without a CAVE token, and a measurement of the error made when v630 IDs are used on v783 data.</p>",
-  "creators": [{"name": "Rafi, Shaik Balaji Mahammad"}],
+  "creators": [{"name": "Rafi.S.B.M"}],
   "license": "MIT",
   "access_right": "open",
   "keywords": ["connectomics", "FlyWire", "Drosophila", "reproducibility", "data versioning"],

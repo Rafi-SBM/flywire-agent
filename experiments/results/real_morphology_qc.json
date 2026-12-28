@@ -1,0 +1,180 @@
+{
+  "phase": "Phase 19 \u2014 Real Morphological Quality Assessment",
+  "data_source": "https://storage.googleapis.com/flywire_v141_m783 (skeletons_mip_1) + flywire_annotations@v2.1.0",
+  "raw_unhealed_mip1_audit": {
+    "proofread_standard": {
+      "count": 12,
+      "coverage": 1.0,
+      "cable_um_min": 1106.26,
+      "cable_um_median": 1669.52,
+      "cable_um_max": 12562.95,
+      "components_min": 1,
+      "components_max": 24,
+      "max_strahler_range": [
+        5,
+        8
+      ],
+      "mean_short_terminal_fraction": 0.5067,
+      "flagged_anomaly_count": 11,
+      "false_positive_count": 11,
+      "status_breakdown": {
+        "suspected_morphological_anomaly": 11,
+        "passed": 1
+      },
+      "false_positive_rate": 0.9167
+    },
+    "compact_valid": {
+      "count": 8,
+      "coverage": 1.0,
+      "cable_um_min": 480.13,
+      "cable_um_median": 1067.25,
+      "cable_um_max": 1107.3,
+      "components_min": 1,
+      "components_max": 7,
+      "max_strahler_range": [
+        4,
+        5
+      ],
+      "mean_short_terminal_fraction": 0.4701,
+      "flagged_anomaly_count": 8,
+      "false_positive_count": 8,
+      "status_breakdown": {
+        "suspected_morphological_anomaly": 8
+      },
+      "false_positive_rate": 1.0
+    },
+    "biological_outlier_seg": {
+      "count": 10,
+      "coverage": 1.0,
+      "cable_um_min": 785.92,
+      "cable_um_median": 5816.27,
+      "cable_um_max": 8696.76,
+      "components_min": 2,
+      "components_max": 20,
+      "max_strahler_range": [
+        4,
+        7
+      ],
+      "mean_short_terminal_fraction": 0.5513,
+      "flagged_anomaly_count": 10,
+      "false_positive_count": 0,
+      "status_breakdown": {
+        "verified_segmentation_issue": 10
+      },
+      "recall_on_population": 1.0
+    },
+    "biological_outlier_bio": {
+      "count": 10,
+      "coverage": 1.0,
+      "cable_um_min": 764.36,
+      "cable_um_median": 1799.36,
+      "cable_um_max": 11576.04,
+      "components_min": 1,
+      "components_max": 16,
+      "max_strahler_range": [
+        4,
+        7
+      ],
+      "mean_short_terminal_fraction": 0.4989,
+      "flagged_anomaly_count": 10,
+      "false_positive_count": 0,
+      "status_breakdown": {
+        "suspected_morphological_anomaly": 10
+      }
+    }
+  },
+  "healed_5um_calibrated_audit": {
+    "proofread_standard": {
+      "count": 12,
+      "coverage": 1.0,
+      "cable_um_min": 1106.26,
+      "cable_um_median": 1680.89,
+      "cable_um_max": 12566.85,
+      "components_min": 1,
+      "components_max": 1,
+      "max_strahler_range": [
+        5,
+        8
+      ],
+      "mean_short_terminal_fraction": 0.5099,
+      "flagged_anomaly_count": 0,
+      "false_positive_count": 0,
+      "status_breakdown": {
+        "passed": 12
+      },
+      "false_positive_rate": 0.0
+    },
+    "compact_valid": {
+      "count": 8,
+      "coverage": 1.0,
+      "cable_um_min": 481.13,
+      "cable_um_median": 1069.29,
+      "cable_um_max": 1108.17,
+      "components_min": 1,
+      "components_max": 1,
+      "max_strahler_range": [
+        4,
+        5
+      ],
+      "mean_short_terminal_fraction": 0.4919,
+      "flagged_anomaly_count": 0,
+      "false_positive_count": 0,
+      "status_breakdown": {
+        "passed": 8
+      },
+      "false_positive_rate": 0.0
+    },
+    "biological_outlier_seg": {
+      "count": 10,
+      "coverage": 1.0,
+      "cable_um_min": 787.51,
+      "cable_um_median": 5824.58,
+      "cable_um_max": 8696.9,
+      "components_min": 1,
+      "components_max": 1,
+      "max_strahler_range": [
+        4,
+        7
+      ],
+      "mean_short_terminal_fraction": 0.564,
+      "flagged_anomaly_count": 10,
+      "false_positive_count": 0,
+      "status_breakdown": {
+        "verified_segmentation_issue": 10
+      },
+      "recall_on_population": 1.0
+    },
+    "biological_outlier_bio": {
+      "count": 10,
+      "coverage": 1.0,
+      "cable_um_min": 764.36,
+      "cable_um_median": 1799.94,
+      "cable_um_max": 11585.02,
+      "components_min": 1,
+      "components_max": 1,
+      "max_strahler_range": [
+        4,
+        7
+      ],
+      "mean_short_terminal_fraction": 0.5009,
+      "flagged_anomaly_count": 0,
+      "false_positive_count": 0,
+      "status_breakdown": {
+        "structurally_unusual_valid": 10
+      }
+    }
+  },
+  "healed_outlier_seg_topology_only_recall": 0.0,
+  "synthetic_perturbations_of_real_skeletons": {
+    "count_total": 16,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "coverage": 1.0,
+    "uncertainty_note": "Synthetic perturbations evaluated separately from biological outlier_seg labels."
+  }
+}

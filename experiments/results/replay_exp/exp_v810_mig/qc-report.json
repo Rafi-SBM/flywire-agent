@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "anomalies": [
+        "skeleton_unavailable"
+      ],
+      "cell_type": "LC4",
+      "metrics": {
+        "branch_count": 0,
+        "branch_to_leaf_ratio": 0.0,
+        "cable_length_um": 0.0,
+        "cable_length_z_score": null,
+        "connected_components": 0,
+        "has_soma_annotation": false,
+        "leaf_count": 0,
+        "max_strahler_order": 0,
+        "node_count": 0,
+        "proofreading_status": "",
+        "reference_sample_size": 8500,
+        "reference_stratum": "visual_projection",
+        "root_id": "720575940990810001",
+        "suspicious_terminal_branches": 0,
+        "suspicious_terminal_fraction": 0.0,
+        "synapse_attachment_consistency": null
+      },
+      "qc_status": "insufficient_information",
+      "root_id": "720575940990810001",
+      "super_class": "visual_projection",
+      "uncertainty_note": "No skeleton available; reconstruction quality cannot be verified."
+    }
+  ],
+  "schema_version": "1.0.0",
+  "summary_counts": {
+    "insufficient_information": 1
+  },
+  "warnings": []
+}

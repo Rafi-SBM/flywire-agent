@@ -1,0 +1,9 @@
+root_id	supervoxel_id	cell_type	super_class	hemibrain_type	top_nt	top_nt_conf	side
+110000000000000001	71000000000000001	AAA	visual_projection	AAA	acetylcholine	0.9	left
+110000000000000002	71000000000000002	AAA	visual_projection	AAA	acetylcholine	0.9	left
+110000000000000003	71000000000000003	AAA	visual_projection	AAA	acetylcholine	0.9	right
+120000000000000001	72000000000000001	BBB	descending		acetylcholine	0.8	left
+120000000000000002	72000000000000002	BBB	descending		acetylcholine	0.8	right
+130000000000000001	73000000000000001	DIST	central	DIST	acetylcholine	0.7	left
+130000000000000002	73000000000000002	DIST	central	DIST	acetylcholine	0.7	left
+130000000000000003	73000000000000003	DIST	central	DIST	acetylcholine	0.7	right

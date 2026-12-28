@@ -1,0 +1,338 @@
+{
+  "phase": "Phase 29 \u2014 Scientific Baseline Comparison and Ablations",
+  "biological_benchmark_v783": {
+    "data_origin": "biological_flywire_v783_zenodo_10676866",
+    "cold_adapter_warmup_ms": 2777.36,
+    "methods_summary": {
+      "1_independent_direct_static": {
+        "tasks_evaluated": 18,
+        "biological_tasks": 16,
+        "invalid_control_tasks": 2,
+        "invalid_queries_rejected": 2,
+        "invalid_control_rejection_rate": 1.0,
+        "false_success_count": 0,
+        "uncaught_exceptions": 0,
+        "mean_top_k_partner_precision": 1.0,
+        "mean_top_k_partner_recall": 1.0,
+        "mean_top_k_partner_f1": 1.0,
+        "exact_edge_count_agreement": 1.0,
+        "missing_edges_total": 0,
+        "extra_edges_total": 0,
+        "mapping_coverage": 1.0,
+        "literature_member_hit_rate": 0.3333,
+        "provenance_completeness_rate": 0.0,
+        "bio_latency_p50_ms": 243.29,
+        "bio_latency_p95_ms": 769.96,
+        "latency_p50_ms": 234.81,
+        "latency_p95_ms": 769.96,
+        "peak_traced_memory_kb": 330975.62
+      },
+      "2_fafbseg_style_script": {
+        "tasks_evaluated": 18,
+        "biological_tasks": 16,
+        "invalid_control_tasks": 2,
+        "invalid_queries_rejected": 0,
+        "invalid_control_rejection_rate": 0.0,
+        "false_success_count": 1,
+        "uncaught_exceptions": 0,
+        "mean_top_k_partner_precision": 0.7103,
+        "mean_top_k_partner_recall": 0.8728,
+        "mean_top_k_partner_f1": 0.767,
+        "exact_edge_count_agreement": 0.875,
+        "missing_edges_total": 20,
+        "extra_edges_total": 50,
+        "mapping_coverage": 1.0,
+        "literature_member_hit_rate": 0.3333,
+        "provenance_completeness_rate": 0.0,
+        "bio_latency_p50_ms": 49.25,
+        "bio_latency_p95_ms": 103.07,
+        "latency_p50_ms": 48.53,
+        "latency_p95_ms": 103.07,
+        "peak_traced_memory_kb": 293.67
+      },
+      "3_deterministic_core_only": {
+        "tasks_evaluated": 18,
+        "biological_tasks": 16,
+        "invalid_control_tasks": 2,
+        "invalid_queries_rejected": 2,
+        "invalid_control_rejection_rate": 1.0,
+        "false_success_count": 0,
+        "uncaught_exceptions": 0,
+        "mean_top_k_partner_precision": 1.0,
+        "mean_top_k_partner_recall": 1.0,
+        "mean_top_k_partner_f1": 1.0,
+        "exact_edge_count_agreement": 1.0,
+        "missing_edges_total": 0,
+        "extra_edges_total": 0,
+        "mapping_coverage": 1.0,
+        "literature_member_hit_rate": 0.3333,
+        "provenance_completeness_rate": 0.0,
+        "bio_latency_p50_ms": 89.04,
+        "bio_latency_p95_ms": 172.77,
+        "latency_p50_ms": 84.16,
+        "latency_p95_ms": 172.77,
+        "peak_traced_memory_kb": 2033.37
+      },
+      "4_flywire_full_verified": {
+        "tasks_evaluated": 18,
+        "biological_tasks": 16,
+        "invalid_control_tasks": 2,
+        "invalid_queries_rejected": 2,
+        "invalid_control_rejection_rate": 1.0,
+        "false_success_count": 0,
+        "uncaught_exceptions": 0,
+        "mean_top_k_partner_precision": 1.0,
+        "mean_top_k_partner_recall": 1.0,
+        "mean_top_k_partner_f1": 1.0,
+        "exact_edge_count_agreement": 1.0,
+        "missing_edges_total": 0,
+        "extra_edges_total": 0,
+        "mapping_coverage": 1.0,
+        "literature_member_hit_rate": 0.3333,
+        "provenance_completeness_rate": 1.0,
+        "bio_latency_p50_ms": 237.19,
+        "bio_latency_p95_ms": 22206.58,
+        "latency_p50_ms": 221.11,
+        "latency_p95_ms": 22206.58,
+        "peak_traced_memory_kb": 616237.96
+      },
+      "5_flywire_orchestrated": {
+        "tasks_evaluated": 18,
+        "biological_tasks": 16,
+        "invalid_control_tasks": 2,
+        "invalid_queries_rejected": 2,
+        "invalid_control_rejection_rate": 1.0,
+        "false_success_count": 0,
+        "uncaught_exceptions": 0,
+        "mean_top_k_partner_precision": 1.0,
+        "mean_top_k_partner_recall": 1.0,
+        "mean_top_k_partner_f1": 1.0,
+        "exact_edge_count_agreement": 1.0,
+        "missing_edges_total": 0,
+        "extra_edges_total": 0,
+        "mapping_coverage": 1.0,
+        "literature_member_hit_rate": 0.3333,
+        "provenance_completeness_rate": 1.0,
+        "bio_latency_p50_ms": 268.21,
+        "bio_latency_p95_ms": 23307.22,
+        "latency_p50_ms": 245.17,
+        "latency_p95_ms": 23307.22,
+        "peak_traced_memory_kb": 542356.82
+      }
+    },
+    "verifier_ablation_on_real_bio": {
+      "without_independent_verifier": {
+        "biological_tasks": 16,
+        "invalid_rejected": 2,
+        "invalid_control_tasks": 2,
+        "edge_agreement": 1.0,
+        "provenance_completeness": 0.0,
+        "bio_latency_p50_ms": 89.04
+      },
+      "with_independent_verifier": {
+        "biological_tasks": 16,
+        "invalid_rejected": 2,
+        "invalid_control_tasks": 2,
+        "edge_agreement": 1.0,
+        "provenance_completeness": 1.0,
+        "bio_latency_p50_ms": 237.19
+      },
+      "verifier_latency_overhead_ms": 148.15
+    }
+  },
+  "controlled_synthetic_drift_and_ablations": {
+    "circuitbench_pilot": {
+      "benchmark": "CircuitBench-Pilot-15",
+      "note": "15-task pilot suite combining controlled synthetic drift/QC cases (n=14) and verified biological v783 metadata excerpt (n=1). Results must not be over-generalized beyond evaluated tasks.",
+      "methods": {
+        "1_naive_caveclient": {
+          "tasks_evaluated": 15,
+          "uncaught_execution_failures": 1,
+          "silent_wrong_id_mappings": 3,
+          "ambiguity_precision": 0.0,
+          "ambiguity_recall": 0.0,
+          "mapping_coverage": 0.9444,
+          "mean_top_k_partner_precision": 0.8125,
+          "mean_top_k_partner_recall": 0.875,
+          "edge_weight_agreement": 0.8333,
+          "qc_precision": 0.0,
+          "qc_recall": 0.0,
+          "qc_f1": 0.0,
+          "provenance_completeness_rate": 0.0,
+          "scene_validity_rate": 0.0,
+          "human_intervention_rate": 0.0,
+          "total_api_calls": 43,
+          "latency_p50_ms": 1.782,
+          "latency_p95_ms": 81.507,
+          "peak_traced_memory_kb": 195.46
+        },
+        "2_fafbseg_auto_l2": {
+          "tasks_evaluated": 15,
+          "uncaught_execution_failures": 1,
+          "silent_wrong_id_mappings": 2,
+          "ambiguity_precision": 0.0,
+          "ambiguity_recall": 0.0,
+          "mapping_coverage": 1.0,
+          "mean_top_k_partner_precision": 0.9375,
+          "mean_top_k_partner_recall": 1.0,
+          "edge_weight_agreement": 1.0,
+          "qc_precision": 0.0,
+          "qc_recall": 0.0,
+          "qc_f1": 0.0,
+          "provenance_completeness_rate": 0.0,
+          "scene_validity_rate": 0.0,
+          "human_intervention_rate": 0.0,
+          "total_api_calls": 58,
+          "latency_p50_ms": 1.718,
+          "latency_p95_ms": 22.984,
+          "peak_traced_memory_kb": 315.99
+        },
+        "3_static_export": {
+          "tasks_evaluated": 15,
+          "uncaught_execution_failures": 0,
+          "silent_wrong_id_mappings": 3,
+          "ambiguity_precision": 0.0,
+          "ambiguity_recall": 0.0,
+          "mapping_coverage": 0.9444,
+          "mean_top_k_partner_precision": 0.8125,
+          "mean_top_k_partner_recall": 0.875,
+          "edge_weight_agreement": 0.8333,
+          "qc_precision": 0.0,
+          "qc_recall": 0.0,
+          "qc_f1": 0.0,
+          "provenance_completeness_rate": 0.0,
+          "scene_validity_rate": 0.0,
+          "human_intervention_rate": 0.0,
+          "total_api_calls": 29,
+          "latency_p50_ms": 1.677,
+          "latency_p95_ms": 13.531,
+          "peak_traced_memory_kb": 140.55
+        },
+        "4_flywire_no_self_heal": {
+          "tasks_evaluated": 15,
+          "uncaught_execution_failures": 0,
+          "silent_wrong_id_mappings": 0,
+          "ambiguity_precision": 0.0,
+          "ambiguity_recall": 0.0,
+          "mapping_coverage": 0.9444,
+          "mean_top_k_partner_precision": 0.875,
+          "mean_top_k_partner_recall": 0.875,
+          "edge_weight_agreement": 0.8333,
+          "qc_precision": 1.0,
+          "qc_recall": 1.0,
+          "qc_f1": 1.0,
+          "provenance_completeness_rate": 1.0,
+          "scene_validity_rate": 1.0,
+          "human_intervention_rate": 0.0,
+          "total_api_calls": 130,
+          "latency_p50_ms": 66.805,
+          "latency_p95_ms": 1826.173,
+          "peak_traced_memory_kb": 1541.32
+        },
+        "5_flywire_full_deterministic": {
+          "tasks_evaluated": 15,
+          "uncaught_execution_failures": 0,
+          "silent_wrong_id_mappings": 0,
+          "ambiguity_precision": 1.0,
+          "ambiguity_recall": 1.0,
+          "mapping_coverage": 1.0,
+          "mean_top_k_partner_precision": 1.0,
+          "mean_top_k_partner_recall": 1.0,
+          "edge_weight_agreement": 1.0,
+          "qc_precision": 1.0,
+          "qc_recall": 1.0,
+          "qc_f1": 1.0,
+          "provenance_completeness_rate": 1.0,
+          "scene_validity_rate": 1.0,
+          "human_intervention_rate": 0.1333,
+          "total_api_calls": 138,
+          "latency_p50_ms": 60.81,
+          "latency_p95_ms": 85.111,
+          "peak_traced_memory_kb": 1577.92
+        },
+        "6_flywire_orchestrated": {
+          "tasks_evaluated": 15,
+          "uncaught_execution_failures": 0,
+          "silent_wrong_id_mappings": 0,
+          "ambiguity_precision": 1.0,
+          "ambiguity_recall": 1.0,
+          "mapping_coverage": 1.0,
+          "mean_top_k_partner_precision": 1.0,
+          "mean_top_k_partner_recall": 1.0,
+          "edge_weight_agreement": 1.0,
+          "qc_precision": 1.0,
+          "qc_recall": 1.0,
+          "qc_f1": 1.0,
+          "provenance_completeness_rate": 1.0,
+          "scene_validity_rate": 1.0,
+          "human_intervention_rate": 0.1333,
+          "total_api_calls": 138,
+          "latency_p50_ms": 82.556,
+          "latency_p95_ms": 105.174,
+          "peak_traced_memory_kb": 1723.48
+        }
+      }
+    },
+    "ablation_qc_stratification": {
+      "stratified_super_class": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "naive_global_min60um": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75
+      }
+    },
+    "ablation_ambiguity_policy": {
+      "fail_closed": {
+        "quarantined_ambiguous": 2,
+        "auto_selected_split_candidates": 0
+      },
+      "largest_l2_diagnostic": {
+        "quarantined_ambiguous": 0,
+        "auto_selected_split_candidates": 2
+      }
+    },
+    "ablation_replay_vs_migration": {
+      "exact_replay_edge_match": true,
+      "migration_v810_reconciled_ids": [
+        "720575940990810001"
+      ],
+      "migration_is_migration_flag": true,
+      "migration_edge_match_with_v783": false
+    },
+    "ablation_cache_and_traversal": {
+      "cold_cache_ms": 0.6,
+      "warm_cache_ms": 0.071,
+      "cache_hit_ok": true,
+      "hop_scaling": {
+        "hops_1": {
+          "nodes": 3,
+          "edges": 2,
+          "duration_ms": 37.424
+        },
+        "hops_2": {
+          "nodes": 5,
+          "edges": 5,
+          "duration_ms": 34.628
+        },
+        "hops_3": {
+          "nodes": 5,
+          "edges": 5,
+          "duration_ms": 34.233
+        }
+      },
+      "deterministic_vs_orchestrated_edge_parity": true
+    }
+  }
+}

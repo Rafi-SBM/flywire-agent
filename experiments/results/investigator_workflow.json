@@ -1,0 +1,133 @@
+{
+  "phase": "Phase 30 \u2014 End-to-End Investigator Workflow",
+  "workflow_a_lc4_escape_v783": {
+    "run_id": "phase30_lc4_escape_v783",
+    "plan_hash_sha256": "6a785cb4f3eb5f0cdd6568b0338f7c2ee37cf54f6f587a2e7e0b485aa28afe0d",
+    "verification_status": "SUCCESS_WITH_WARNINGS",
+    "warnings": [
+      "QC flagged 1 neurons; coverage_ok=True."
+    ],
+    "errors": [],
+    "resolved_seed_count": 10,
+    "edge_count": 25,
+    "node_count": 24,
+    "top_10_downstream_partners": [
+      {
+        "root_id": "720575940604954289",
+        "cell_type": null,
+        "total_synapses_from_10_lc4": 98
+      },
+      {
+        "root_id": "720575940619709972",
+        "cell_type": null,
+        "total_synapses_from_10_lc4": 77
+      },
+      {
+        "root_id": "720575940620054694",
+        "cell_type": null,
+        "total_synapses_from_10_lc4": 56
+      },
+      {
+        "root_id": "720575940647966260",
+        "cell_type": null,
+        "total_synapses_from_10_lc4": 51
+      },
+      {
+        "root_id": "720575940622140481",
+        "cell_type": "LTe18",
+        "total_synapses_from_10_lc4": 36
+      },
+      {
+        "root_id": "720575940609600523",
+        "cell_type": null,
+        "total_synapses_from_10_lc4": 19
+      },
+      {
+        "root_id": "720575940611347123",
+        "cell_type": null,
+        "total_synapses_from_10_lc4": 16
+      },
+      {
+        "root_id": "720575940616313942",
+        "cell_type": null,
+        "total_synapses_from_10_lc4": 16
+      },
+      {
+        "root_id": "720575940612203482",
+        "cell_type": null,
+        "total_synapses_from_10_lc4": 15
+      },
+      {
+        "root_id": "720575940607915698",
+        "cell_type": "LC14a1",
+        "total_synapses_from_10_lc4": 14
+      }
+    ],
+    "qc_summary_counts": {
+      "insufficient_information": 20,
+      "passed": 3,
+      "suspected_morphological_anomaly": 1
+    },
+    "artifact_bundle_dir": "artifacts/phase30_lc4_escape_bundle",
+    "artifact_bundle_integrity_ok": true,
+    "artifact_bundle_issues": [],
+    "replay_diff": {
+      "source_run_id": "phase30_lc4_escape_v783",
+      "replay_run_id": "run_20261221T100458Z_49cbe707",
+      "is_migration": false,
+      "exact_edge_match": true,
+      "original_edge_count": 25,
+      "replayed_edge_count": 25,
+      "verification_status": "SUCCESS_WITH_WARNINGS"
+    },
+    "neuroglancer_scene_inspection": {
+      "coordinate_space": "fafb14_1_voxel_4x4x40nm",
+      "coordinate_units": "voxel_4x4x40nm",
+      "is_synthetic_fixture": false,
+      "historical_faithful": true,
+      "dimensions": {
+        "x": [
+          4e-09,
+          "m"
+        ],
+        "y": [
+          4e-09,
+          "m"
+        ],
+        "z": [
+          4e-08,
+          "m"
+        ]
+      },
+      "camera_position_voxels": [
+        86964.8,
+        59426.4,
+        4039.2
+      ],
+      "segmentation_sources": [
+        "precomputed://gs://flywire_v141_m783",
+        "precomputed://gs://flywire_v141_m783",
+        "precomputed://gs://flywire_v141_m783"
+      ],
+      "layer_segment_counts": {
+        "seed_neurons_v783": 10,
+        "downstream_partners": 14,
+        "qc_anomalies": 1
+      },
+      "lossless_string_ids_verified": true,
+      "url_length_chars": 2919,
+      "url_roundtrip_valid": true
+    }
+  },
+  "workflow_b_failure_and_uncertainty_controls": {
+    "invalid_root_id_status": "FAILED",
+    "invalid_root_id_disambiguation": "empty_due_to_unresolved_or_invalid_seed_identifiers",
+    "ambiguous_split_status": "AMBIGUOUS",
+    "ambiguous_split_candidates": [
+      "720575940990000001",
+      "720575940990000002"
+    ],
+    "unsupported_cleft_filter_rejected": true,
+    "unsupported_cleft_filter_message": "min_cleft_score requested, but static connections table has no cleft_score column; refusing to silently drop filter."
+  }
+}

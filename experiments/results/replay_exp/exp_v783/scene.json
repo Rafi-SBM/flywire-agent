@@ -1,0 +1,65 @@
+{
+  "crossSectionScale": 2.0,
+  "dimensions": {
+    "x": [
+      4e-09,
+      "m"
+    ],
+    "y": [
+      4e-09,
+      "m"
+    ],
+    "z": [
+      4e-08,
+      "m"
+    ]
+  },
+  "flywire_agent_metadata": {
+    "coordinate_space": "fafb14_1_voxel_4x4x40nm",
+    "coordinate_units": "voxel_4x4x40nm",
+    "dataset": "fafb_flywire",
+    "historical_reconstruction_faithful": true,
+    "is_synthetic_fixture": true,
+    "limitation_note": null,
+    "materialization_version": 783,
+    "mode": "synthetic_fixture"
+  },
+  "layers": [
+    {
+      "name": "fafb_v14_em",
+      "source": "synthetic://fafb_v14_fixture",
+      "type": "image"
+    },
+    {
+      "name": "seed_neurons_v783",
+      "segmentColors": {
+        "720575940990000001": "#00e5ff"
+      },
+      "segments": [
+        "720575940990000001"
+      ],
+      "source": "synthetic://flywire_fixture_v783",
+      "type": "segmentation"
+    },
+    {
+      "name": "downstream_partners",
+      "segmentColors": {
+        "720575940990000003": "#ff9800",
+        "720575940990000004": "#ff9800"
+      },
+      "segments": [
+        "720575940990000003",
+        "720575940990000004"
+      ],
+      "source": "synthetic://flywire_fixture_v783",
+      "type": "segmentation"
+    }
+  ],
+  "layout": "xy-3d",
+  "position": [
+    83500.0,
+    57000.0,
+    4050.0
+  ],
+  "projectionScale": 100000.0
+}

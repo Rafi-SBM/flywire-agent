@@ -1,0 +1,45 @@
+{
+  "phase": "Phase 31 \u2014 Final Reproducibility & Adversarial Audit",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "uv_version": "uv 0.9.27 (Homebrew 2026-01-26)",
+    "git_commit": "ERROR: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+  },
+  "adversarial_and_repro_checks": {
+    "manifest_replay_exact_match": true,
+    "corrupted_artifact_detected": true,
+    "missing_dataset_rejected": true,
+    "malformed_annotations_rejected": true,
+    "checksum_and_size_mismatch_rejected": true,
+    "unsupported_dataset_rejected": true,
+    "api_retry_limit_bounded": true
+  },
+  "all_checks_passed": true,
+  "verified_dataset_digests": {
+    "Supplemental_file1_neuron_annotations.tsv": {
+      "md5": "8527e0a95ed5f112766b13260a91e8e2",
+      "sha256": "30be6c73975a70c56d930e27911f36455d3886e15abf383b78edd2a5d679e0b6"
+    },
+    "Supplemental_file2_non_neuron_annotations.tsv": {
+      "md5": "ab923d4742c3d1da2d30d7a7bb88026b",
+      "sha256": "2349fd5b4b9e53fd1b4a84aa73230bb7bebe66faa5d6a7490155aa2128861de1"
+    },
+    "proofread_root_ids_783.npy": {
+      "md5": "e0e6c19732fd8c7a4e39a2d170105421",
+      "sha256": "7c7b7e818e9232e5ab64793d52ba20574dbe9da3a6509fbc74193b0f259a01be"
+    },
+    "proofread_connections_783.feather": {
+      "md5": "f48f972d262323a102aed49af1396b8a",
+      "sha256": "24f960ae3e7d4f8cd30db3b62e99fb5179cc3d1e76d8c155bfb441e9737d3faf"
+    },
+    "per_neuron_neuropil_count_pre_783.feather": {
+      "md5": "90fcdb42c1ba05ed92820840fa1e6ba0",
+      "sha256": "35442a46f076892dff91bd6e55fa1489b3acc64fda1d35cee7dbbbbc509a3dff"
+    },
+    "per_neuron_neuropil_count_post_783.feather": {
+      "md5": "bb5999f10920ade803d9f37097a43a56",
+      "sha256": "e2418f4794fe47984bb4bc15ffc194003ea8e349a428551f30af94947d85d712"
+    }
+  }
+}

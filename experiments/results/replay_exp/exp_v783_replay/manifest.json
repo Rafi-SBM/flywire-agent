@@ -1,0 +1,144 @@
+{
+  "api_request_metadata": [
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 783
+    },
+    {
+      "operation": "resolve_root_lineage",
+      "root_id": "720575940990000001",
+      "source": 783,
+      "target": 783
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 783
+    },
+    {
+      "matched": 1,
+      "operation": "query_annotations",
+      "version": 783
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 783
+    },
+    {
+      "operation": "query_edges",
+      "returned": 2,
+      "version": 783
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 783
+    },
+    {
+      "matched": 3,
+      "operation": "query_annotations",
+      "version": 783
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 783
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 783
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 783
+    }
+  ],
+  "artifact_paths": {
+    "edges.parquet": "experiments/results/replay_exp/exp_v783_replay/edges.parquet",
+    "entities.parquet": "experiments/results/replay_exp/exp_v783_replay/entities.parquet",
+    "manifest.json": "experiments/results/replay_exp/exp_v783_replay/manifest.json",
+    "plan.json": "experiments/results/replay_exp/exp_v783_replay/plan.json",
+    "qc-report.json": "experiments/results/replay_exp/exp_v783_replay/qc-report.json",
+    "report.md": "experiments/results/replay_exp/exp_v783_replay/report.md",
+    "scene.json": "experiments/results/replay_exp/exp_v783_replay/scene.json",
+    "verification.json": "experiments/results/replay_exp/exp_v783_replay/verification.json"
+  },
+  "completeness": {
+    "empty_result_reason": null,
+    "pagination_complete": true,
+    "returned_edges": 2,
+    "total_candidate_edges": 2,
+    "truncated_by_max_edges": false,
+    "truncated_by_max_nodes": false,
+    "truncated_by_top_k": false
+  },
+  "coordinate_metadata": {
+    "space": "fafb14_1_voxel_4x4x40nm",
+    "template_space": "FAFB14.1",
+    "units": "voxel_4x4x40nm",
+    "voxel_size_nm": [
+      4.0,
+      4.0,
+      40.0
+    ]
+  },
+  "created_utc": "2026-12-21T10:06:49.965620Z",
+  "dataset": "fafb_flywire",
+  "datastack": "flywire_fafb_production",
+  "dependency_versions": {
+    "caveclient": "8.3.0",
+    "duckdb": "2.0.1",
+    "fafbseg": "3.2.3",
+    "flybrains": "0.6.3",
+    "navis": "1.12.0",
+    "networkx": "3.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1",
+    "pydantic": "2.14.4",
+    "scipy": "1.17.1",
+    "typer": "0.29.5"
+  },
+  "errors": [],
+  "execution_duration_sec": 0.007356,
+  "git_commit": null,
+  "input_hashes": {
+    "plan_sha256": "e8567e08d86b87619cc472610cb2c66cb422b602d73c4f5d0a59d6c0b4a5f99c"
+  },
+  "is_migration": false,
+  "is_replay": true,
+  "materialization_utc": null,
+  "materialization_version": 783,
+  "mode": "synthetic_fixture",
+  "original_root_ids": [
+    "720575940990000001"
+  ],
+  "output_hashes": {
+    "edges.parquet": "89d851f014475e8c0c0ab10332a0e075ac994dd61c6db4687a3c7d9c68ac3707",
+    "entities.parquet": "02985ff4e7b437e992becc685ab6de999ce0973ae4e1b875c1d1150acf9482a8",
+    "plan.json": "ee6b7b1b785dae7b7b7ca40ebc994b40abad7d9b28130b944d620740c98aa96e",
+    "qc-report.json": "d3a826cda2ef832c862e46139dda90416864cf53c0088696691d76f813b21c4f",
+    "report.md": "d60d3fc8b2ea19c5c7a7e84be76a3505a2829dccc8cd37bd622698d2280017e3",
+    "scene.json": "cc4287f3208a5cd38d1611ad46bd6cc1762638b8e055ad0f366b7b923d5d509e",
+    "verification.json": "570f69bfd5ee48568ea92479e8eede1c2c39542449b1f2c6951e13bcceb658c5"
+  },
+  "package_version": "0.1.0",
+  "plan_hash_sha256": "e8567e08d86b87619cc472610cb2c66cb422b602d73c4f5d0a59d6c0b4a5f99c",
+  "question": "Replay vs migration on LC4",
+  "random_seed": 0,
+  "reconciled_root_ids": [
+    "720575940990000001"
+  ],
+  "release_tag": null,
+  "replay_requires_local_archive": false,
+  "resolution_policy": "fail_closed",
+  "run_id": "run_20261221T100649Z_a6d4ca74",
+  "schema_version": "1.0.0",
+  "table_versions": {},
+  "verification_status": "SUCCESS",
+  "warnings": []
+}

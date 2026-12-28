@@ -1,0 +1,134 @@
+{
+  "api_request_metadata": [
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 810
+    },
+    {
+      "operation": "resolve_root_lineage",
+      "root_id": "720575940990000001",
+      "source": 783,
+      "target": 810
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 810
+    },
+    {
+      "matched": 1,
+      "operation": "query_annotations",
+      "version": 810
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 810
+    },
+    {
+      "operation": "query_edges",
+      "returned": 0,
+      "version": 810
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 810
+    },
+    {
+      "matched": 1,
+      "operation": "query_annotations",
+      "version": 810
+    },
+    {
+      "found": true,
+      "operation": "validate_snapshot",
+      "version": 810
+    }
+  ],
+  "artifact_paths": {
+    "edges.parquet": "experiments/results/replay_exp/exp_v810_mig/edges.parquet",
+    "entities.parquet": "experiments/results/replay_exp/exp_v810_mig/entities.parquet",
+    "manifest.json": "experiments/results/replay_exp/exp_v810_mig/manifest.json",
+    "plan.json": "experiments/results/replay_exp/exp_v810_mig/plan.json",
+    "qc-report.json": "experiments/results/replay_exp/exp_v810_mig/qc-report.json",
+    "report.md": "experiments/results/replay_exp/exp_v810_mig/report.md",
+    "scene.json": "experiments/results/replay_exp/exp_v810_mig/scene.json",
+    "verification.json": "experiments/results/replay_exp/exp_v810_mig/verification.json"
+  },
+  "completeness": {
+    "empty_result_reason": "no_edges_matched_filters_or_zero_connectivity_in_snapshot",
+    "pagination_complete": true,
+    "returned_edges": 0,
+    "total_candidate_edges": 0,
+    "truncated_by_max_edges": false,
+    "truncated_by_max_nodes": false,
+    "truncated_by_top_k": false
+  },
+  "coordinate_metadata": {
+    "space": "fafb14_1_voxel_4x4x40nm",
+    "template_space": "FAFB14.1",
+    "units": "voxel_4x4x40nm",
+    "voxel_size_nm": [
+      4.0,
+      4.0,
+      40.0
+    ]
+  },
+  "created_utc": "2026-12-21T10:06:50.066243Z",
+  "dataset": "fafb_flywire",
+  "datastack": "flywire_fafb_production",
+  "dependency_versions": {
+    "caveclient": "8.3.0",
+    "duckdb": "2.0.1",
+    "fafbseg": "3.2.3",
+    "flybrains": "0.6.3",
+    "navis": "1.12.0",
+    "networkx": "3.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1",
+    "pydantic": "2.14.4",
+    "scipy": "1.17.1",
+    "typer": "0.29.5"
+  },
+  "errors": [],
+  "execution_duration_sec": 0.000892,
+  "git_commit": null,
+  "input_hashes": {
+    "plan_sha256": "f275bb3109bf4966f11976f5cd28db164bc9359a868a70f6030a7284869a9700"
+  },
+  "is_migration": true,
+  "is_replay": false,
+  "materialization_utc": null,
+  "materialization_version": 810,
+  "mode": "synthetic_fixture",
+  "original_root_ids": [
+    "720575940990000001"
+  ],
+  "output_hashes": {
+    "edges.parquet": "b83f32e81c584719f5e4c27eb0b7157fdf613d328395e2c657bd48a724a43145",
+    "entities.parquet": "72e871b72cd984a1ba220f08d4d693b05fe717d305f44e0409c294ebe352e764",
+    "plan.json": "f1ec0c18e38e2502c522c84667f8a8bb29740f0848794e6efecb520e70fc8147",
+    "qc-report.json": "75efc92a32abda9b656396fd57837b08b2897b3064f0f6b2f4e25437797d377a",
+    "report.md": "55bf63d6c363708f292fa5650de915a68ba198949f1cc7ad282c05d3905467ba",
+    "scene.json": "54085161ed12f4e1ecbf0779bcb9097a22be8f6f7b435a731c8811ca6c16a782",
+    "verification.json": "64a4358fedac3fb3deec7c7174068709a7a602707d093a0d119c4383889ceb8e"
+  },
+  "package_version": "0.1.0",
+  "plan_hash_sha256": "f275bb3109bf4966f11976f5cd28db164bc9359a868a70f6030a7284869a9700",
+  "question": "Replay vs migration on LC4",
+  "random_seed": 0,
+  "reconciled_root_ids": [
+    "720575940990810001"
+  ],
+  "release_tag": null,
+  "replay_requires_local_archive": false,
+  "resolution_policy": "fail_closed",
+  "run_id": "run_20261221T100650Z_33d21eaf",
+  "schema_version": "1.0.0",
+  "table_versions": {},
+  "verification_status": "SUCCESS",
+  "warnings": []
+}

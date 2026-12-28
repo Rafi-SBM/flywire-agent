@@ -1,0 +1,87 @@
+{
+  "results": [
+    {
+      "anomalies": [],
+      "cell_type": "LC4",
+      "metrics": {
+        "branch_count": 4,
+        "branch_to_leaf_ratio": 0.5,
+        "cable_length_um": 218.8854,
+        "cable_length_z_score": 0.3086,
+        "connected_components": 1,
+        "has_soma_annotation": true,
+        "leaf_count": 8,
+        "max_strahler_order": 2,
+        "node_count": 21,
+        "proofreading_status": "",
+        "reference_sample_size": 8500,
+        "reference_stratum": "visual_projection",
+        "root_id": "720575940990000001",
+        "suspicious_terminal_branches": 0,
+        "suspicious_terminal_fraction": 0.0,
+        "synapse_attachment_consistency": 1.0
+      },
+      "qc_status": "passed",
+      "root_id": "720575940990000001",
+      "super_class": "visual_projection",
+      "uncertainty_note": "No topological anomalies detected under stratified reference criteria; automated QC does not constitute proof of reconstruction perfection."
+    },
+    {
+      "anomalies": [],
+      "cell_type": "DNp01",
+      "metrics": {
+        "branch_count": 4,
+        "branch_to_leaf_ratio": 0.4,
+        "cable_length_um": 474.4922,
+        "cable_length_z_score": 0.1317,
+        "connected_components": 1,
+        "has_soma_annotation": true,
+        "leaf_count": 10,
+        "max_strahler_order": 2,
+        "node_count": 25,
+        "proofreading_status": "",
+        "reference_sample_size": 1300,
+        "reference_stratum": "descending",
+        "root_id": "720575940990000003",
+        "suspicious_terminal_branches": 0,
+        "suspicious_terminal_fraction": 0.0,
+        "synapse_attachment_consistency": 1.0
+      },
+      "qc_status": "passed",
+      "root_id": "720575940990000003",
+      "super_class": "descending",
+      "uncertainty_note": "No topological anomalies detected under stratified reference criteria; automated QC does not constitute proof of reconstruction perfection."
+    },
+    {
+      "anomalies": [],
+      "cell_type": "GNG_IN_syn",
+      "metrics": {
+        "branch_count": 4,
+        "branch_to_leaf_ratio": 0.5,
+        "cable_length_um": 240.774,
+        "cable_length_z_score": 0.0962,
+        "connected_components": 1,
+        "has_soma_annotation": true,
+        "leaf_count": 8,
+        "max_strahler_order": 2,
+        "node_count": 21,
+        "proofreading_status": "",
+        "reference_sample_size": 32000,
+        "reference_stratum": "central",
+        "root_id": "720575940990000004",
+        "suspicious_terminal_branches": 0,
+        "suspicious_terminal_fraction": 0.0,
+        "synapse_attachment_consistency": 1.0
+      },
+      "qc_status": "passed",
+      "root_id": "720575940990000004",
+      "super_class": "central",
+      "uncertainty_note": "No topological anomalies detected under stratified reference criteria; automated QC does not constitute proof of reconstruction perfection."
+    }
+  ],
+  "schema_version": "1.0.0",
+  "summary_counts": {
+    "passed": 3
+  },
+  "warnings": []
+}

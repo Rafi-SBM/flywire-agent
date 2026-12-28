@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "evidence": {},
+      "message": "Dataset fafb_flywire (synthetic_fixture) supported.",
+      "name": "dataset_selection_and_capability",
+      "passed": true,
+      "severity": "error"
+    },
+    {
+      "evidence": {},
+      "message": "Snapshot context consistently bound to v810.",
+      "name": "snapshot_context_consistency",
+      "passed": true,
+      "severity": "error"
+    },
+    {
+      "evidence": {},
+      "message": "All segment IDs are valid positive 64-bit integers.",
+      "name": "segment_id_validity",
+      "passed": true,
+      "severity": "error"
+    },
+    {
+      "evidence": {},
+      "message": "Resolved 1 entities cleanly.",
+      "name": "resolution_provenance_and_ambiguity",
+      "passed": true,
+      "severity": "warning"
+    },
+    {
+      "evidence": {},
+      "message": "Graph topology, filters, and synapse aggregation sums verified.",
+      "name": "graph_filter_and_aggregation_integrity",
+      "passed": true,
+      "severity": "error"
+    },
+    {
+      "evidence": {
+        "disambiguation": "genuine_zero_connectivity_under_active_filters"
+      },
+      "message": "Query pagination complete.",
+      "name": "query_completeness_and_pagination",
+      "passed": true,
+      "severity": "warning"
+    },
+    {
+      "evidence": {},
+      "message": "QC assessed 1 neurons with 0 structural issues.",
+      "name": "morphological_qc_consistency",
+      "passed": true,
+      "severity": "warning"
+    },
+    {
+      "evidence": {},
+      "message": "Neuroglancer scene coordinates and lossless segment IDs verified.",
+      "name": "visualization_coordinate_consistency",
+      "passed": true,
+      "severity": "info"
+    },
+    {
+      "evidence": {},
+      "message": "Manifest plan SHA-256 matches canonical execution plan.",
+      "name": "manifest_plan_hash_consistency",
+      "passed": true,
+      "severity": "error"
+    }
+  ],
+  "errors": [],
+  "negative_result_disambiguation": "genuine_zero_connectivity_under_active_filters",
+  "overall_status": "SUCCESS",
+  "schema_version": "1.0.0",
+  "warnings": []
+}

@@ -1,0 +1,3599 @@
+{
+  "benchmark": "CircuitBench-Bio",
+  "data_origin": "biological_flywire_v783_zenodo_10676866",
+  "annotations_tag": "flyconnectome/flywire_annotations@v2.1.0",
+  "note": "Evaluated strictly on real FlyWire v783 data; never combined with synthetic CircuitBench-Pilot-15. Separates agreement with IndependentBioReference (PyArrow/Pandas) from primary literature validation and invalid-query negative controls.",
+  "cold_adapter_warmup_ms": 4750.15,
+  "independent_reference_total_ms": 7111.97,
+  "methods": {
+    "1_independent_direct_static": {
+      "tasks_evaluated": 18,
+      "biological_tasks": 16,
+      "invalid_control_tasks": 2,
+      "invalid_queries_rejected": 2,
+      "invalid_control_rejection_rate": 1.0,
+      "false_success_count": 0,
+      "uncaught_exceptions": 0,
+      "mean_top_k_partner_precision": 1.0,
+      "mean_top_k_partner_recall": 1.0,
+      "mean_top_k_partner_f1": 1.0,
+      "exact_edge_count_agreement": 1.0,
+      "missing_edges_total": 0,
+      "extra_edges_total": 0,
+      "mapping_coverage": 1.0,
+      "literature_member_hit_rate": 0.3333,
+      "provenance_completeness_rate": 0.0,
+      "bio_latency_p50_ms": 394.87,
+      "bio_latency_p95_ms": 2198.58,
+      "latency_p50_ms": 314.05,
+      "latency_p95_ms": 2198.58,
+      "per_query": [
+        {
+          "task_id": "BIO01_LC4_left_to_DNp01_escape",
+          "category": "valid_biological",
+          "domain": "visual_escape",
+          "publication": "Dorkenwald et al. (Nature 2024); Schlegel et al. (Nature 2024)",
+          "hypothesis": "Trace downstream targets of 10 left LC4 neurons onto Giant Fiber DNp01",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940618002644",
+            "720575940626916936",
+            "720575940632769180",
+            "720575940630484495",
+            "720575940612518055",
+            "720575940634517856",
+            "720575940633580384",
+            "720575940649229433",
+            "720575940630998339",
+            "720575940618723749"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Chemical synapses only; omits gap junctions.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940649229433",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 30
+            },
+            {
+              "pre": "720575940633580384",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 27
+            },
+            {
+              "pre": "720575940612518055",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 25
+            },
+            {
+              "pre": "720575940649229433",
+              "post": "720575940647966260",
+              "hop": 1,
+              "syn_count": 25
+            },
+            {
+              "pre": "720575940630484495",
+              "post": "720575940619709972",
+              "hop": 1,
+              "syn_count": 22
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940649229433",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 30
+            },
+            {
+              "pre": "720575940633580384",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 27
+            },
+            {
+              "pre": "720575940612518055",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 25
+            },
+            {
+              "pre": "720575940649229433",
+              "post": "720575940647966260",
+              "hop": 1,
+              "syn_count": 25
+            },
+            {
+              "pre": "720575940630484495",
+              "post": "720575940619709972",
+              "hop": 1,
+              "syn_count": 22
+            }
+          ],
+          "literature_known_members": [
+            "720575940622838154"
+          ],
+          "literature_known_members_found": true,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 478.08
+        },
+        {
+          "task_id": "BIO02_LPLC2_left_to_DNp01_looming",
+          "category": "valid_biological",
+          "domain": "visual_escape",
+          "publication": "Dorkenwald et al. (Nature 2024); Shiu et al. (Nature 2024)",
+          "hypothesis": "Trace downstream targets of 10 left LPLC2 neurons onto Giant Fiber DNp01",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940631380695",
+            "720575940639109795",
+            "720575940635307639",
+            "720575940626414279",
+            "720575940623262461",
+            "720575940641552347",
+            "720575940613145258",
+            "720575940641704656",
+            "720575940638626118",
+            "720575940632129848"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Subset of 10 left LPLC2 neurons; chemical synapses only.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940632129848",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 65
+            },
+            {
+              "pre": "720575940626414279",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 49
+            },
+            {
+              "pre": "720575940631380695",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            },
+            {
+              "pre": "720575940638626118",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            },
+            {
+              "pre": "720575940639109795",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940632129848",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 65
+            },
+            {
+              "pre": "720575940626414279",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 49
+            },
+            {
+              "pre": "720575940631380695",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            },
+            {
+              "pre": "720575940638626118",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            },
+            {
+              "pre": "720575940639109795",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            }
+          ],
+          "literature_known_members": [
+            "720575940622838154"
+          ],
+          "literature_known_members_found": false,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 470.94
+        },
+        {
+          "task_id": "BIO03_LC4_LPLC2_common_partners",
+          "category": "valid_biological",
+          "domain": "visual_escape_convergence",
+          "publication": "Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "Find common downstream partners of left LC4 and LPLC2 sample neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940618002644",
+            "720575940626916936",
+            "720575940631380695",
+            "720575940639109795"
+          ],
+          "traversal_params": {
+            "mode": "common_partners",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 50,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Intersection across 4 sampled neurons.",
+          "expected_edge_count": 4,
+          "actual_edge_count": 4,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940631380695",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 10
+            },
+            {
+              "pre": "720575940618002644",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 7
+            },
+            {
+              "pre": "720575940626916936",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 6
+            },
+            {
+              "pre": "720575940639109795",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 6
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940631380695",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 10
+            },
+            {
+              "pre": "720575940618002644",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 7
+            },
+            {
+              "pre": "720575940626916936",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 6
+            },
+            {
+              "pre": "720575940639109795",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 6
+            }
+          ],
+          "literature_known_members": [
+            "720575940622838154"
+          ],
+          "literature_known_members_found": false,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 126.38
+        },
+        {
+          "task_id": "BIO04_DNp01_bilateral_upstream",
+          "category": "valid_biological",
+          "domain": "giant_fiber_motor",
+          "publication": "Dorkenwald et al. (Nature 2024); Schlegel et al. (Nature 2024)",
+          "hypothesis": "Identify top upstream inputs onto bilateral Giant Fiber DNp01 neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940632499757",
+            "720575940622838154"
+          ],
+          "traversal_params": {
+            "mode": "upstream",
+            "hops": 1,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Synapse count ranking does not imply equal physiological EPSP efficacy.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940618314897",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 322
+            },
+            {
+              "pre": "720575940624349993",
+              "post": "720575940622838154",
+              "hop": 1,
+              "syn_count": 232
+            },
+            {
+              "pre": "720575940618932763",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 137
+            },
+            {
+              "pre": "720575940635119723",
+              "post": "720575940622838154",
+              "hop": 1,
+              "syn_count": 130
+            },
+            {
+              "pre": "720575940631842360",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 124
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940618314897",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 322
+            },
+            {
+              "pre": "720575940624349993",
+              "post": "720575940622838154",
+              "hop": 1,
+              "syn_count": 232
+            },
+            {
+              "pre": "720575940618932763",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 137
+            },
+            {
+              "pre": "720575940635119723",
+              "post": "720575940622838154",
+              "hop": 1,
+              "syn_count": 130
+            },
+            {
+              "pre": "720575940631842360",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 124
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 448.52
+        },
+        {
+          "task_id": "BIO05_EPG_compass_downstream",
+          "category": "valid_biological",
+          "domain": "navigation_compass",
+          "publication": "Schlegel et al. (Nature 2024); Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "Trace direct downstream partners of 3 right EPG compass neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940614297640",
+            "720575940626449082",
+            "720575940619006272"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Static anatomical connectivity without dynamic heading activity.",
+          "expected_edge_count": 14,
+          "actual_edge_count": 14,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940614297640",
+              "post": "720575940619007296",
+              "hop": 1,
+              "syn_count": 16
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940610453162",
+              "hop": 1,
+              "syn_count": 15
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940620027515",
+              "hop": 1,
+              "syn_count": 12
+            },
+            {
+              "pre": "720575940626449082",
+              "post": "720575940610453162",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940641997531",
+              "hop": 1,
+              "syn_count": 9
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940614297640",
+              "post": "720575940619007296",
+              "hop": 1,
+              "syn_count": 16
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940610453162",
+              "hop": 1,
+              "syn_count": 15
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940620027515",
+              "hop": 1,
+              "syn_count": 12
+            },
+            {
+              "pre": "720575940626449082",
+              "post": "720575940610453162",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940641997531",
+              "hop": 1,
+              "syn_count": 9
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 256.31
+        },
+        {
+          "task_id": "BIO06_EPG_2hop_central_complex",
+          "category": "valid_biological",
+          "domain": "navigation_multihop",
+          "publication": "Schlegel et al. (Nature 2024)",
+          "hypothesis": "2-hop downstream traversal from right EPG neuron 720575940614297640",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940614297640"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 2,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 15,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Bounded to top_k=15 per hop; cyclic central complex pairs deduplicated by earliest hop.",
+          "expected_edge_count": 2,
+          "actual_edge_count": 2,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940614297640",
+              "post": "720575940619007296",
+              "hop": 1,
+              "syn_count": 16
+            },
+            {
+              "pre": "720575940619007296",
+              "post": "720575940644765463",
+              "hop": 2,
+              "syn_count": 10
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940614297640",
+              "post": "720575940619007296",
+              "hop": 1,
+              "syn_count": 16
+            },
+            {
+              "pre": "720575940619007296",
+              "post": "720575940644765463",
+              "hop": 2,
+              "syn_count": 10
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 75.51
+        },
+        {
+          "task_id": "BIO07_PFL3_to_DNa02_steering",
+          "category": "valid_biological",
+          "domain": "navigation_steering",
+          "publication": "Schlegel et al. (Nature 2024); Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "Trace downstream steering targets of 4 PFL3 neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940638901875",
+            "720575940628587202",
+            "720575940636868186",
+            "720575940620202266"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "4 of 24 PFL3 neurons sampled.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940628587202",
+              "post": "720575940617374242",
+              "hop": 1,
+              "syn_count": 148
+            },
+            {
+              "pre": "720575940620202266",
+              "post": "720575940617374242",
+              "hop": 1,
+              "syn_count": 111
+            },
+            {
+              "pre": "720575940638901875",
+              "post": "720575940623689959",
+              "hop": 1,
+              "syn_count": 101
+            },
+            {
+              "pre": "720575940636868186",
+              "post": "720575940623689959",
+              "hop": 1,
+              "syn_count": 96
+            },
+            {
+              "pre": "720575940620202266",
+              "post": "720575940631517251",
+              "hop": 1,
+              "syn_count": 61
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940628587202",
+              "post": "720575940617374242",
+              "hop": 1,
+              "syn_count": 148
+            },
+            {
+              "pre": "720575940620202266",
+              "post": "720575940617374242",
+              "hop": 1,
+              "syn_count": 111
+            },
+            {
+              "pre": "720575940638901875",
+              "post": "720575940623689959",
+              "hop": 1,
+              "syn_count": 101
+            },
+            {
+              "pre": "720575940636868186",
+              "post": "720575940623689959",
+              "hop": 1,
+              "syn_count": 96
+            },
+            {
+              "pre": "720575940620202266",
+              "post": "720575940631517251",
+              "hop": 1,
+              "syn_count": 61
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 286.88
+        },
+        {
+          "task_id": "BIO08_hDeltaB_navigation_downstream",
+          "category": "valid_biological",
+          "domain": "navigation_fanshaped",
+          "publication": "Schlegel et al. (Nature 2024)",
+          "hypothesis": "Trace downstream partners of 3 hDeltaB fan-shaped body neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940619141254",
+            "720575940604110513",
+            "720575940636923108"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "3 of 18 hDeltaB neurons sampled.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940636923108",
+              "post": "720575940611181518",
+              "hop": 1,
+              "syn_count": 231
+            },
+            {
+              "pre": "720575940619141254",
+              "post": "720575940620028795",
+              "hop": 1,
+              "syn_count": 184
+            },
+            {
+              "pre": "720575940604110513",
+              "post": "720575940620028795",
+              "hop": 1,
+              "syn_count": 180
+            },
+            {
+              "pre": "720575940636923108",
+              "post": "720575940618704043",
+              "hop": 1,
+              "syn_count": 153
+            },
+            {
+              "pre": "720575940636923108",
+              "post": "720575940632402588",
+              "hop": 1,
+              "syn_count": 153
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940636923108",
+              "post": "720575940611181518",
+              "hop": 1,
+              "syn_count": 231
+            },
+            {
+              "pre": "720575940619141254",
+              "post": "720575940620028795",
+              "hop": 1,
+              "syn_count": 184
+            },
+            {
+              "pre": "720575940604110513",
+              "post": "720575940620028795",
+              "hop": 1,
+              "syn_count": 180
+            },
+            {
+              "pre": "720575940636923108",
+              "post": "720575940618704043",
+              "hop": 1,
+              "syn_count": 153
+            },
+            {
+              "pre": "720575940636923108",
+              "post": "720575940632402588",
+              "hop": 1,
+              "syn_count": 153
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 267.09
+        },
+        {
+          "task_id": "BIO09_ORN_DA1_to_DA1_lPN",
+          "category": "valid_biological",
+          "domain": "olfactory_sensory",
+          "publication": "Dorkenwald et al. (Nature 2024); Bates et al. (eLife 2020)",
+          "hypothesis": "Trace downstream targets of right ORN_DA1 sensory neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940617626781",
+            "720575940623317261",
+            "720575940620538806",
+            "720575940624211640",
+            "720575940629963116"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Antennal ORN axons truncated at antennal nerve entry.",
+          "expected_edge_count": 7,
+          "actual_edge_count": 7,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940624211640",
+              "post": "720575940637469254",
+              "hop": 1,
+              "syn_count": 18
+            },
+            {
+              "pre": "720575940624211640",
+              "post": "720575940630066007",
+              "hop": 1,
+              "syn_count": 13
+            },
+            {
+              "pre": "720575940617626781",
+              "post": "720575940619061662",
+              "hop": 1,
+              "syn_count": 12
+            },
+            {
+              "pre": "720575940620538806",
+              "post": "720575940630066007",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940624211640",
+              "post": "720575940619061662",
+              "hop": 1,
+              "syn_count": 11
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940624211640",
+              "post": "720575940637469254",
+              "hop": 1,
+              "syn_count": 18
+            },
+            {
+              "pre": "720575940624211640",
+              "post": "720575940630066007",
+              "hop": 1,
+              "syn_count": 13
+            },
+            {
+              "pre": "720575940617626781",
+              "post": "720575940619061662",
+              "hop": 1,
+              "syn_count": 12
+            },
+            {
+              "pre": "720575940620538806",
+              "post": "720575940630066007",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940624211640",
+              "post": "720575940619061662",
+              "hop": 1,
+              "syn_count": 11
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 234.35
+        },
+        {
+          "task_id": "BIO10_DA1_lPN_2hop_MB_LH",
+          "category": "valid_biological",
+          "domain": "olfactory_multihop",
+          "publication": "Schlegel et al. (Nature 2024); Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "2-hop downstream traversal from right DA1_lPN neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940604407468",
+            "720575940623543881"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 2,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 15,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Top-k=15 truncation per hop.",
+          "expected_edge_count": 30,
+          "actual_edge_count": 30,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940614956072",
+              "post": "720575940618865112",
+              "hop": 2,
+              "syn_count": 283
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940621529435",
+              "hop": 2,
+              "syn_count": 253
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940637594334",
+              "hop": 2,
+              "syn_count": 243
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940635983770",
+              "hop": 2,
+              "syn_count": 235
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940603464672",
+              "hop": 2,
+              "syn_count": 229
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940614956072",
+              "post": "720575940618865112",
+              "hop": 2,
+              "syn_count": 283
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940621529435",
+              "hop": 2,
+              "syn_count": 253
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940637594334",
+              "hop": 2,
+              "syn_count": 243
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940635983770",
+              "hop": 2,
+              "syn_count": 235
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940603464672",
+              "hop": 2,
+              "syn_count": 229
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 2198.58
+        },
+        {
+          "task_id": "BIO11_DM1_lPN_downstream",
+          "category": "valid_biological",
+          "domain": "olfactory_projection",
+          "publication": "Dorkenwald et al. (Nature 2024); Bates et al. (eLife 2020)",
+          "hypothesis": "Trace downstream partners of right DM1_lPN 720575940619071005",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940619071005"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Single hemisphere uniglomerular PN.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940619071005",
+              "post": "720575940613804259",
+              "hop": 1,
+              "syn_count": 208
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940632271405",
+              "hop": 1,
+              "syn_count": 180
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940625006157",
+              "hop": 1,
+              "syn_count": 175
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940624677709",
+              "hop": 1,
+              "syn_count": 156
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940636508517",
+              "hop": 1,
+              "syn_count": 155
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940619071005",
+              "post": "720575940613804259",
+              "hop": 1,
+              "syn_count": 208
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940632271405",
+              "hop": 1,
+              "syn_count": 180
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940625006157",
+              "hop": 1,
+              "syn_count": 175
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940624677709",
+              "hop": 1,
+              "syn_count": 156
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940636508517",
+              "hop": 1,
+              "syn_count": 155
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 239.79
+        },
+        {
+          "task_id": "BIO12_MBON01_upstream_learning",
+          "category": "valid_biological",
+          "domain": "mushroom_body_memory",
+          "publication": "Schlegel et al. (Nature 2024); Eckstein et al. (Cell 2024)",
+          "hypothesis": "Identify top upstream Kenyon cell and modulatory inputs to bilateral MBON01",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940624117245",
+            "720575940643309197"
+          ],
+          "traversal_params": {
+            "mode": "upstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Top-k=25 captures strongest Kenyon cell inputs; excludes sub-threshold weights < 5.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940624547622",
+              "post": "720575940624117245",
+              "hop": 1,
+              "syn_count": 170
+            },
+            {
+              "pre": "720575940613583001",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 86
+            },
+            {
+              "pre": "720575940630864847",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 80
+            },
+            {
+              "pre": "720575940610964946",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 63
+            },
+            {
+              "pre": "720575940610964946",
+              "post": "720575940624117245",
+              "hop": 1,
+              "syn_count": 37
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940624547622",
+              "post": "720575940624117245",
+              "hop": 1,
+              "syn_count": 170
+            },
+            {
+              "pre": "720575940613583001",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 86
+            },
+            {
+              "pre": "720575940630864847",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 80
+            },
+            {
+              "pre": "720575940610964946",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 63
+            },
+            {
+              "pre": "720575940610964946",
+              "post": "720575940624117245",
+              "hop": 1,
+              "syn_count": 37
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 523.7
+        },
+        {
+          "task_id": "BIO13_gustatory_SEZ_downstream",
+          "category": "valid_biological",
+          "domain": "feeding_gustatory",
+          "publication": "Shiu et al. (Nature 2024); Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "Trace downstream SEZ targets of 5 left gustatory receptor neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940628673474",
+            "720575940621375231",
+            "720575940625507870",
+            "720575940635791167",
+            "720575940629270339"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Peripheral taste modality not subdivided in v2.1.0; nerve-entry truncation.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940621375231",
+              "post": "720575940631092943",
+              "hop": 1,
+              "syn_count": 74
+            },
+            {
+              "pre": "720575940628673474",
+              "post": "720575940621736669",
+              "hop": 1,
+              "syn_count": 42
+            },
+            {
+              "pre": "720575940621375231",
+              "post": "720575940620553094",
+              "hop": 1,
+              "syn_count": 35
+            },
+            {
+              "pre": "720575940628673474",
+              "post": "720575940629317450",
+              "hop": 1,
+              "syn_count": 34
+            },
+            {
+              "pre": "720575940621375231",
+              "post": "720575940614635175",
+              "hop": 1,
+              "syn_count": 26
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940621375231",
+              "post": "720575940631092943",
+              "hop": 1,
+              "syn_count": 74
+            },
+            {
+              "pre": "720575940628673474",
+              "post": "720575940621736669",
+              "hop": 1,
+              "syn_count": 42
+            },
+            {
+              "pre": "720575940621375231",
+              "post": "720575940620553094",
+              "hop": 1,
+              "syn_count": 35
+            },
+            {
+              "pre": "720575940628673474",
+              "post": "720575940629317450",
+              "hop": 1,
+              "syn_count": 34
+            },
+            {
+              "pre": "720575940621375231",
+              "post": "720575940614635175",
+              "hop": 1,
+              "syn_count": 26
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 341.22
+        },
+        {
+          "task_id": "BIO14_motor_SEZ_upstream",
+          "category": "valid_biological",
+          "domain": "feeding_motor",
+          "publication": "Shiu et al. (Nature 2024); Schlegel et al. (Nature 2024)",
+          "hypothesis": "Identify upstream premotor inputs onto 3 left central-brain motor neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940628372613",
+            "720575940625799513",
+            "720575940648804217"
+          ],
+          "traversal_params": {
+            "mode": "upstream",
+            "hops": 1,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Motor axons exit brain at nerves; excludes VNC neuromuscular targets.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940637936710",
+              "post": "720575940648804217",
+              "hop": 1,
+              "syn_count": 61
+            },
+            {
+              "pre": "720575940612952557",
+              "post": "720575940625799513",
+              "hop": 1,
+              "syn_count": 60
+            },
+            {
+              "pre": "720575940627107721",
+              "post": "720575940628372613",
+              "hop": 1,
+              "syn_count": 56
+            },
+            {
+              "pre": "720575940630034231",
+              "post": "720575940625799513",
+              "hop": 1,
+              "syn_count": 55
+            },
+            {
+              "pre": "720575940620335269",
+              "post": "720575940648804217",
+              "hop": 1,
+              "syn_count": 49
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940637936710",
+              "post": "720575940648804217",
+              "hop": 1,
+              "syn_count": 61
+            },
+            {
+              "pre": "720575940612952557",
+              "post": "720575940625799513",
+              "hop": 1,
+              "syn_count": 60
+            },
+            {
+              "pre": "720575940627107721",
+              "post": "720575940628372613",
+              "hop": 1,
+              "syn_count": 56
+            },
+            {
+              "pre": "720575940630034231",
+              "post": "720575940625799513",
+              "hop": 1,
+              "syn_count": 55
+            },
+            {
+              "pre": "720575940620335269",
+              "post": "720575940648804217",
+              "hop": 1,
+              "syn_count": 49
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 499.29
+        },
+        {
+          "task_id": "BIO15_JO_B_grooming_downstream",
+          "category": "valid_biological",
+          "domain": "grooming_mechanosensory",
+          "publication": "Dorkenwald et al. (Nature 2024); Shiu et al. (Nature 2024)",
+          "hypothesis": "Trace downstream antennal mechanosensory targets of 5 left JO-B neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940606871497",
+            "720575940623745869",
+            "720575940644057635",
+            "720575940630630225",
+            "720575940624594276"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "5 of 299 JO-B neurons sampled; chemical synapses only.",
+          "expected_edge_count": 1,
+          "actual_edge_count": 1,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940644057635",
+              "post": "720575940620731631",
+              "hop": 1,
+              "syn_count": 5
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940644057635",
+              "post": "720575940620731631",
+              "hop": 1,
+              "syn_count": 5
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 983.13
+        },
+        {
+          "task_id": "BIO16_T4a_motion_downstream",
+          "category": "valid_biological",
+          "domain": "optic_motion",
+          "publication": "Matsliah et al. (Nature 2024); Lappalainen et al. (Nature 2024)",
+          "hypothesis": "Trace downstream motion-processing partners of 3 T4a neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940605852192",
+            "720575940617407705",
+            "720575940629088508"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "3 retinotopic T4a columns sampled; does not predict direction-selective gain.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940617407705",
+              "post": "720575940632504874",
+              "hop": 1,
+              "syn_count": 28
+            },
+            {
+              "pre": "720575940605852192",
+              "post": "720575940632504874",
+              "hop": 1,
+              "syn_count": 24
+            },
+            {
+              "pre": "720575940629088508",
+              "post": "720575940627190556",
+              "hop": 1,
+              "syn_count": 20
+            },
+            {
+              "pre": "720575940617407705",
+              "post": "720575940627706398",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940629088508",
+              "post": "720575940627706398",
+              "hop": 1,
+              "syn_count": 11
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940617407705",
+              "post": "720575940632504874",
+              "hop": 1,
+              "syn_count": 28
+            },
+            {
+              "pre": "720575940605852192",
+              "post": "720575940632504874",
+              "hop": 1,
+              "syn_count": 24
+            },
+            {
+              "pre": "720575940629088508",
+              "post": "720575940627190556",
+              "hop": 1,
+              "syn_count": 20
+            },
+            {
+              "pre": "720575940617407705",
+              "post": "720575940627706398",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940629088508",
+              "post": "720575940627706398",
+              "hop": 1,
+              "syn_count": 11
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "OK",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 505.63
+        },
+        {
+          "task_id": "BIO17_invalid_nonexistent_id_rejection",
+          "category": "invalid_control",
+          "domain": "negative_control_invalid_id",
+          "publication": "flywire-agent QA validation",
+          "hypothesis": "Query guaranteed non-existent root ID 720575940999999999 in v783",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940999999999"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "expected_status": "FAILED",
+          "verification_status": "INVALID_REJECTED",
+          "rejected_invalid": true,
+          "false_success": false,
+          "negative_disambiguation": null,
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 0.02
+        },
+        {
+          "task_id": "BIO18_unsupported_cleft_filter_rejection",
+          "category": "invalid_control",
+          "domain": "negative_control_unsupported_filter",
+          "publication": "flywire-agent QA validation",
+          "hypothesis": "Request unsupported min_cleft_score on proofread_connections_783.feather",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940618002644"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": 50.0,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "expected_status": "FAILED",
+          "verification_status": "INVALID_REJECTED",
+          "rejected_invalid": true,
+          "false_success": false,
+          "negative_disambiguation": null,
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 0.01
+        }
+      ],
+      "peak_traced_memory_kb": 330975.62
+    },
+    "2_fafbseg_style_script": {
+      "tasks_evaluated": 18,
+      "biological_tasks": 16,
+      "invalid_control_tasks": 2,
+      "invalid_queries_rejected": 0,
+      "invalid_control_rejection_rate": 0.0,
+      "false_success_count": 1,
+      "uncaught_exceptions": 0,
+      "mean_top_k_partner_precision": 0.7103,
+      "mean_top_k_partner_recall": 0.9375,
+      "mean_top_k_partner_f1": 0.7977,
+      "exact_edge_count_agreement": 0.875,
+      "missing_edges_total": 20,
+      "extra_edges_total": 50,
+      "mapping_coverage": 1.0,
+      "literature_member_hit_rate": 0.3333,
+      "provenance_completeness_rate": 0.0,
+      "bio_latency_p50_ms": 88.31,
+      "bio_latency_p95_ms": 963.66,
+      "latency_p50_ms": 73.31,
+      "latency_p95_ms": 963.66,
+      "peak_traced_memory_kb": 293.67
+    },
+    "3_deterministic_core_only": {
+      "tasks_evaluated": 18,
+      "biological_tasks": 16,
+      "invalid_control_tasks": 2,
+      "invalid_queries_rejected": 2,
+      "invalid_control_rejection_rate": 1.0,
+      "false_success_count": 0,
+      "uncaught_exceptions": 0,
+      "mean_top_k_partner_precision": 0.9353,
+      "mean_top_k_partner_recall": 1.0,
+      "mean_top_k_partner_f1": 0.9563,
+      "exact_edge_count_agreement": 1.0,
+      "missing_edges_total": 0,
+      "extra_edges_total": 0,
+      "mapping_coverage": 1.0,
+      "literature_member_hit_rate": 0.3333,
+      "provenance_completeness_rate": 0.0,
+      "bio_latency_p50_ms": 198.85,
+      "bio_latency_p95_ms": 457.68,
+      "latency_p50_ms": 183.45,
+      "latency_p95_ms": 457.68,
+      "peak_traced_memory_kb": 2033.27
+    },
+    "4_flywire_full_verified": {
+      "tasks_evaluated": 18,
+      "biological_tasks": 16,
+      "invalid_control_tasks": 2,
+      "invalid_queries_rejected": 2,
+      "invalid_control_rejection_rate": 1.0,
+      "false_success_count": 0,
+      "uncaught_exceptions": 0,
+      "mean_top_k_partner_precision": 0.9353,
+      "mean_top_k_partner_recall": 1.0,
+      "mean_top_k_partner_f1": 0.9563,
+      "exact_edge_count_agreement": 1.0,
+      "missing_edges_total": 0,
+      "extra_edges_total": 0,
+      "mapping_coverage": 1.0,
+      "literature_member_hit_rate": 0.3333,
+      "provenance_completeness_rate": 1.0,
+      "bio_latency_p50_ms": 950.35,
+      "bio_latency_p95_ms": 26038.02,
+      "latency_p50_ms": 270.5,
+      "latency_p95_ms": 26038.02,
+      "per_query": [
+        {
+          "task_id": "BIO01_LC4_left_to_DNp01_escape",
+          "category": "valid_biological",
+          "domain": "visual_escape",
+          "publication": "Dorkenwald et al. (Nature 2024); Schlegel et al. (Nature 2024)",
+          "hypothesis": "Trace downstream targets of 10 left LC4 neurons onto Giant Fiber DNp01",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940618002644",
+            "720575940626916936",
+            "720575940632769180",
+            "720575940630484495",
+            "720575940612518055",
+            "720575940634517856",
+            "720575940633580384",
+            "720575940649229433",
+            "720575940630998339",
+            "720575940618723749"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Chemical synapses only; omits gap junctions.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940649229433",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 30
+            },
+            {
+              "pre": "720575940633580384",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 27
+            },
+            {
+              "pre": "720575940612518055",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 25
+            },
+            {
+              "pre": "720575940649229433",
+              "post": "720575940647966260",
+              "hop": 1,
+              "syn_count": 25
+            },
+            {
+              "pre": "720575940630484495",
+              "post": "720575940619709972",
+              "hop": 1,
+              "syn_count": 22
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940649229433",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 30
+            },
+            {
+              "pre": "720575940633580384",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 27
+            },
+            {
+              "pre": "720575940612518055",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 25
+            },
+            {
+              "pre": "720575940649229433",
+              "post": "720575940647966260",
+              "hop": 1,
+              "syn_count": 25
+            },
+            {
+              "pre": "720575940630484495",
+              "post": "720575940619709972",
+              "hop": 1,
+              "syn_count": 22
+            }
+          ],
+          "literature_known_members": [
+            "720575940622838154"
+          ],
+          "literature_known_members_found": true,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS_WITH_WARNINGS",
+          "warnings": [
+            "QC flagged 3 neurons; coverage_ok=True."
+          ],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "847f699565a387075d5a9159fd9cc0295a169086fea08b18a7812fbe3ff82c2b",
+          "manifest_run_id": "run_20261221T095602Z_ebe0994f",
+          "latency_ms": 26038.02
+        },
+        {
+          "task_id": "BIO02_LPLC2_left_to_DNp01_looming",
+          "category": "valid_biological",
+          "domain": "visual_escape",
+          "publication": "Dorkenwald et al. (Nature 2024); Shiu et al. (Nature 2024)",
+          "hypothesis": "Trace downstream targets of 10 left LPLC2 neurons onto Giant Fiber DNp01",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940631380695",
+            "720575940639109795",
+            "720575940635307639",
+            "720575940626414279",
+            "720575940623262461",
+            "720575940641552347",
+            "720575940613145258",
+            "720575940641704656",
+            "720575940638626118",
+            "720575940632129848"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Subset of 10 left LPLC2 neurons; chemical synapses only.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940632129848",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 65
+            },
+            {
+              "pre": "720575940626414279",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 49
+            },
+            {
+              "pre": "720575940631380695",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            },
+            {
+              "pre": "720575940638626118",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            },
+            {
+              "pre": "720575940639109795",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940632129848",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 65
+            },
+            {
+              "pre": "720575940626414279",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 49
+            },
+            {
+              "pre": "720575940631380695",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            },
+            {
+              "pre": "720575940638626118",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            },
+            {
+              "pre": "720575940639109795",
+              "post": "720575940640834211",
+              "hop": 1,
+              "syn_count": 46
+            }
+          ],
+          "literature_known_members": [
+            "720575940622838154"
+          ],
+          "literature_known_members_found": false,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "565b00692bb94fe895113db99d5ba9c5f02c143727108fe624da89fa45cd5cdd",
+          "manifest_run_id": "run_20261221T095628Z_8a0878e2",
+          "latency_ms": 2198.24
+        },
+        {
+          "task_id": "BIO03_LC4_LPLC2_common_partners",
+          "category": "valid_biological",
+          "domain": "visual_escape_convergence",
+          "publication": "Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "Find common downstream partners of left LC4 and LPLC2 sample neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940618002644",
+            "720575940626916936",
+            "720575940631380695",
+            "720575940639109795"
+          ],
+          "traversal_params": {
+            "mode": "common_partners",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 50,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Intersection across 4 sampled neurons.",
+          "expected_edge_count": 4,
+          "actual_edge_count": 4,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940631380695",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 10
+            },
+            {
+              "pre": "720575940618002644",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 7
+            },
+            {
+              "pre": "720575940626916936",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 6
+            },
+            {
+              "pre": "720575940639109795",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 6
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940631380695",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 10
+            },
+            {
+              "pre": "720575940618002644",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 7
+            },
+            {
+              "pre": "720575940626916936",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 6
+            },
+            {
+              "pre": "720575940639109795",
+              "post": "720575940604954289",
+              "hop": 1,
+              "syn_count": 6
+            }
+          ],
+          "literature_known_members": [
+            "720575940622838154"
+          ],
+          "literature_known_members_found": false,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS_WITH_WARNINGS",
+          "warnings": [
+            "QC flagged 2 neurons; coverage_ok=True."
+          ],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "f999b63f905534665018c6111d6e09f30cf609aee173ff6320d7defb28c96b16",
+          "manifest_run_id": "run_20261221T095630Z_752a16e3",
+          "latency_ms": 3154.07
+        },
+        {
+          "task_id": "BIO04_DNp01_bilateral_upstream",
+          "category": "valid_biological",
+          "domain": "giant_fiber_motor",
+          "publication": "Dorkenwald et al. (Nature 2024); Schlegel et al. (Nature 2024)",
+          "hypothesis": "Identify top upstream inputs onto bilateral Giant Fiber DNp01 neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940632499757",
+            "720575940622838154"
+          ],
+          "traversal_params": {
+            "mode": "upstream",
+            "hops": 1,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Synapse count ranking does not imply equal physiological EPSP efficacy.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940618314897",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 322
+            },
+            {
+              "pre": "720575940624349993",
+              "post": "720575940622838154",
+              "hop": 1,
+              "syn_count": 232
+            },
+            {
+              "pre": "720575940618932763",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 137
+            },
+            {
+              "pre": "720575940635119723",
+              "post": "720575940622838154",
+              "hop": 1,
+              "syn_count": 130
+            },
+            {
+              "pre": "720575940631842360",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 124
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940618314897",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 322
+            },
+            {
+              "pre": "720575940624349993",
+              "post": "720575940622838154",
+              "hop": 1,
+              "syn_count": 232
+            },
+            {
+              "pre": "720575940618932763",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 137
+            },
+            {
+              "pre": "720575940635119723",
+              "post": "720575940622838154",
+              "hop": 1,
+              "syn_count": 130
+            },
+            {
+              "pre": "720575940631842360",
+              "post": "720575940632499757",
+              "hop": 1,
+              "syn_count": 124
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS_WITH_WARNINGS",
+          "warnings": [
+            "QC flagged 2 neurons; coverage_ok=True."
+          ],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "8428896ba41e4b4798ea424aeb843c9b692f04cef33a32f982550e0e457c8230",
+          "manifest_run_id": "run_20261221T095633Z_1fc9b68c",
+          "latency_ms": 17945.9
+        },
+        {
+          "task_id": "BIO05_EPG_compass_downstream",
+          "category": "valid_biological",
+          "domain": "navigation_compass",
+          "publication": "Schlegel et al. (Nature 2024); Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "Trace direct downstream partners of 3 right EPG compass neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940614297640",
+            "720575940626449082",
+            "720575940619006272"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Static anatomical connectivity without dynamic heading activity.",
+          "expected_edge_count": 14,
+          "actual_edge_count": 14,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940614297640",
+              "post": "720575940619007296",
+              "hop": 1,
+              "syn_count": 16
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940610453162",
+              "hop": 1,
+              "syn_count": 15
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940620027515",
+              "hop": 1,
+              "syn_count": 12
+            },
+            {
+              "pre": "720575940626449082",
+              "post": "720575940610453162",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940641997531",
+              "hop": 1,
+              "syn_count": 9
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940614297640",
+              "post": "720575940619007296",
+              "hop": 1,
+              "syn_count": 16
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940610453162",
+              "hop": 1,
+              "syn_count": 15
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940620027515",
+              "hop": 1,
+              "syn_count": 12
+            },
+            {
+              "pre": "720575940626449082",
+              "post": "720575940610453162",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940619006272",
+              "post": "720575940641997531",
+              "hop": 1,
+              "syn_count": 9
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS_WITH_WARNINGS",
+          "warnings": [
+            "QC flagged 3 neurons; coverage_ok=True."
+          ],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "28ae80903cad4c9d5458ecfb70ec54c85dc306b38e57592a8bd0cc084e9739ea",
+          "manifest_run_id": "run_20261221T095651Z_3ea5fd58",
+          "latency_ms": 5614.8
+        },
+        {
+          "task_id": "BIO06_EPG_2hop_central_complex",
+          "category": "valid_biological",
+          "domain": "navigation_multihop",
+          "publication": "Schlegel et al. (Nature 2024)",
+          "hypothesis": "2-hop downstream traversal from right EPG neuron 720575940614297640",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940614297640"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 2,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 15,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Bounded to top_k=15 per hop; cyclic central complex pairs deduplicated by earliest hop.",
+          "expected_edge_count": 2,
+          "actual_edge_count": 2,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940614297640",
+              "post": "720575940619007296",
+              "hop": 1,
+              "syn_count": 16
+            },
+            {
+              "pre": "720575940619007296",
+              "post": "720575940644765463",
+              "hop": 2,
+              "syn_count": 10
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940614297640",
+              "post": "720575940619007296",
+              "hop": 1,
+              "syn_count": 16
+            },
+            {
+              "pre": "720575940619007296",
+              "post": "720575940644765463",
+              "hop": 2,
+              "syn_count": 10
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 0.5,
+          "reference_recall": 1.0,
+          "reference_f1": 0.6667,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS_WITH_WARNINGS",
+          "warnings": [
+            "QC flagged 1 neurons; coverage_ok=True."
+          ],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "660fd57eb9de3fefc995c1fd6210b7fedf497ac9646bbfbcae18a664b7a86081",
+          "manifest_run_id": "run_20261221T095657Z_1a4973ba",
+          "latency_ms": 1608.0
+        },
+        {
+          "task_id": "BIO07_PFL3_to_DNa02_steering",
+          "category": "valid_biological",
+          "domain": "navigation_steering",
+          "publication": "Schlegel et al. (Nature 2024); Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "Trace downstream steering targets of 4 PFL3 neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940638901875",
+            "720575940628587202",
+            "720575940636868186",
+            "720575940620202266"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "4 of 24 PFL3 neurons sampled.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940628587202",
+              "post": "720575940617374242",
+              "hop": 1,
+              "syn_count": 148
+            },
+            {
+              "pre": "720575940620202266",
+              "post": "720575940617374242",
+              "hop": 1,
+              "syn_count": 111
+            },
+            {
+              "pre": "720575940638901875",
+              "post": "720575940623689959",
+              "hop": 1,
+              "syn_count": 101
+            },
+            {
+              "pre": "720575940636868186",
+              "post": "720575940623689959",
+              "hop": 1,
+              "syn_count": 96
+            },
+            {
+              "pre": "720575940620202266",
+              "post": "720575940631517251",
+              "hop": 1,
+              "syn_count": 61
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940628587202",
+              "post": "720575940617374242",
+              "hop": 1,
+              "syn_count": 148
+            },
+            {
+              "pre": "720575940620202266",
+              "post": "720575940617374242",
+              "hop": 1,
+              "syn_count": 111
+            },
+            {
+              "pre": "720575940638901875",
+              "post": "720575940623689959",
+              "hop": 1,
+              "syn_count": 101
+            },
+            {
+              "pre": "720575940636868186",
+              "post": "720575940623689959",
+              "hop": 1,
+              "syn_count": 96
+            },
+            {
+              "pre": "720575940620202266",
+              "post": "720575940631517251",
+              "hop": 1,
+              "syn_count": 61
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "0f91de80c530c71e87211f2db96744e2c8d2cdb5bdc213e487a50b658e822598",
+          "manifest_run_id": "run_20261221T095658Z_5ee814ed",
+          "latency_ms": 199.74
+        },
+        {
+          "task_id": "BIO08_hDeltaB_navigation_downstream",
+          "category": "valid_biological",
+          "domain": "navigation_fanshaped",
+          "publication": "Schlegel et al. (Nature 2024)",
+          "hypothesis": "Trace downstream partners of 3 hDeltaB fan-shaped body neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940619141254",
+            "720575940604110513",
+            "720575940636923108"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "3 of 18 hDeltaB neurons sampled.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940636923108",
+              "post": "720575940611181518",
+              "hop": 1,
+              "syn_count": 231
+            },
+            {
+              "pre": "720575940619141254",
+              "post": "720575940620028795",
+              "hop": 1,
+              "syn_count": 184
+            },
+            {
+              "pre": "720575940604110513",
+              "post": "720575940620028795",
+              "hop": 1,
+              "syn_count": 180
+            },
+            {
+              "pre": "720575940636923108",
+              "post": "720575940618704043",
+              "hop": 1,
+              "syn_count": 153
+            },
+            {
+              "pre": "720575940636923108",
+              "post": "720575940632402588",
+              "hop": 1,
+              "syn_count": 153
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940636923108",
+              "post": "720575940611181518",
+              "hop": 1,
+              "syn_count": 231
+            },
+            {
+              "pre": "720575940619141254",
+              "post": "720575940620028795",
+              "hop": 1,
+              "syn_count": 184
+            },
+            {
+              "pre": "720575940604110513",
+              "post": "720575940620028795",
+              "hop": 1,
+              "syn_count": 180
+            },
+            {
+              "pre": "720575940636923108",
+              "post": "720575940618704043",
+              "hop": 1,
+              "syn_count": 153
+            },
+            {
+              "pre": "720575940636923108",
+              "post": "720575940632402588",
+              "hop": 1,
+              "syn_count": 153
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "660e198d3aed2bad5ea67ba5454bdde33dae6fd767a6b832f2ca66b6108e05f3",
+          "manifest_run_id": "run_20261221T095659Z_f399a0b6",
+          "latency_ms": 210.26
+        },
+        {
+          "task_id": "BIO09_ORN_DA1_to_DA1_lPN",
+          "category": "valid_biological",
+          "domain": "olfactory_sensory",
+          "publication": "Dorkenwald et al. (Nature 2024); Bates et al. (eLife 2020)",
+          "hypothesis": "Trace downstream targets of right ORN_DA1 sensory neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940617626781",
+            "720575940623317261",
+            "720575940620538806",
+            "720575940624211640",
+            "720575940629963116"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Antennal ORN axons truncated at antennal nerve entry.",
+          "expected_edge_count": 7,
+          "actual_edge_count": 7,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940624211640",
+              "post": "720575940637469254",
+              "hop": 1,
+              "syn_count": 18
+            },
+            {
+              "pre": "720575940624211640",
+              "post": "720575940630066007",
+              "hop": 1,
+              "syn_count": 13
+            },
+            {
+              "pre": "720575940617626781",
+              "post": "720575940619061662",
+              "hop": 1,
+              "syn_count": 12
+            },
+            {
+              "pre": "720575940620538806",
+              "post": "720575940630066007",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940624211640",
+              "post": "720575940619061662",
+              "hop": 1,
+              "syn_count": 11
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940624211640",
+              "post": "720575940637469254",
+              "hop": 1,
+              "syn_count": 18
+            },
+            {
+              "pre": "720575940624211640",
+              "post": "720575940630066007",
+              "hop": 1,
+              "syn_count": 13
+            },
+            {
+              "pre": "720575940617626781",
+              "post": "720575940619061662",
+              "hop": 1,
+              "syn_count": 12
+            },
+            {
+              "pre": "720575940620538806",
+              "post": "720575940630066007",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940624211640",
+              "post": "720575940619061662",
+              "hop": 1,
+              "syn_count": 11
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "0d8360b0bbf620d603ea6cd0d768eb3ce4e5114f5c7960928c238955625b95fc",
+          "manifest_run_id": "run_20261221T095659Z_54aa203d",
+          "latency_ms": 173.42
+        },
+        {
+          "task_id": "BIO10_DA1_lPN_2hop_MB_LH",
+          "category": "valid_biological",
+          "domain": "olfactory_multihop",
+          "publication": "Schlegel et al. (Nature 2024); Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "2-hop downstream traversal from right DA1_lPN neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940604407468",
+            "720575940623543881"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 2,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 15,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Top-k=15 truncation per hop.",
+          "expected_edge_count": 30,
+          "actual_edge_count": 30,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940614956072",
+              "post": "720575940618865112",
+              "hop": 2,
+              "syn_count": 283
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940621529435",
+              "hop": 2,
+              "syn_count": 253
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940637594334",
+              "hop": 2,
+              "syn_count": 243
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940635983770",
+              "hop": 2,
+              "syn_count": 235
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940603464672",
+              "hop": 2,
+              "syn_count": 229
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940614956072",
+              "post": "720575940618865112",
+              "hop": 2,
+              "syn_count": 283
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940621529435",
+              "hop": 2,
+              "syn_count": 253
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940637594334",
+              "hop": 2,
+              "syn_count": 243
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940635983770",
+              "hop": 2,
+              "syn_count": 235
+            },
+            {
+              "pre": "720575940614956072",
+              "post": "720575940603464672",
+              "hop": 2,
+              "syn_count": 229
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 0.4643,
+          "reference_recall": 1.0,
+          "reference_f1": 0.6341,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS_WITH_WARNINGS",
+          "warnings": [
+            "QC flagged 1 neurons; coverage_ok=True."
+          ],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "2e37c870878947ab2ebcb1d87a137158abb56d3b93418cc1216f1b1e7e714a1b",
+          "manifest_run_id": "run_20261221T095659Z_d7c714a0",
+          "latency_ms": 292.69
+        },
+        {
+          "task_id": "BIO11_DM1_lPN_downstream",
+          "category": "valid_biological",
+          "domain": "olfactory_projection",
+          "publication": "Dorkenwald et al. (Nature 2024); Bates et al. (eLife 2020)",
+          "hypothesis": "Trace downstream partners of right DM1_lPN 720575940619071005",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940619071005"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Single hemisphere uniglomerular PN.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940619071005",
+              "post": "720575940613804259",
+              "hop": 1,
+              "syn_count": 208
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940632271405",
+              "hop": 1,
+              "syn_count": 180
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940625006157",
+              "hop": 1,
+              "syn_count": 175
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940624677709",
+              "hop": 1,
+              "syn_count": 156
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940636508517",
+              "hop": 1,
+              "syn_count": 155
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940619071005",
+              "post": "720575940613804259",
+              "hop": 1,
+              "syn_count": 208
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940632271405",
+              "hop": 1,
+              "syn_count": 180
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940625006157",
+              "hop": 1,
+              "syn_count": 175
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940624677709",
+              "hop": 1,
+              "syn_count": 156
+            },
+            {
+              "pre": "720575940619071005",
+              "post": "720575940636508517",
+              "hop": 1,
+              "syn_count": 155
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "f5ef15b6734d02d900246aa59ec8378ba814726a7677dc191ac8b7937c4d3352",
+          "manifest_run_id": "run_20261221T095659Z_ea2b8367",
+          "latency_ms": 220.07
+        },
+        {
+          "task_id": "BIO12_MBON01_upstream_learning",
+          "category": "valid_biological",
+          "domain": "mushroom_body_memory",
+          "publication": "Schlegel et al. (Nature 2024); Eckstein et al. (Cell 2024)",
+          "hypothesis": "Identify top upstream Kenyon cell and modulatory inputs to bilateral MBON01",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940624117245",
+            "720575940643309197"
+          ],
+          "traversal_params": {
+            "mode": "upstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Top-k=25 captures strongest Kenyon cell inputs; excludes sub-threshold weights < 5.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940624547622",
+              "post": "720575940624117245",
+              "hop": 1,
+              "syn_count": 170
+            },
+            {
+              "pre": "720575940613583001",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 86
+            },
+            {
+              "pre": "720575940630864847",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 80
+            },
+            {
+              "pre": "720575940610964946",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 63
+            },
+            {
+              "pre": "720575940610964946",
+              "post": "720575940624117245",
+              "hop": 1,
+              "syn_count": 37
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940624547622",
+              "post": "720575940624117245",
+              "hop": 1,
+              "syn_count": 170
+            },
+            {
+              "pre": "720575940613583001",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 86
+            },
+            {
+              "pre": "720575940630864847",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 80
+            },
+            {
+              "pre": "720575940610964946",
+              "post": "720575940643309197",
+              "hop": 1,
+              "syn_count": 63
+            },
+            {
+              "pre": "720575940610964946",
+              "post": "720575940624117245",
+              "hop": 1,
+              "syn_count": 37
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS_WITH_WARNINGS",
+          "warnings": [
+            "QC flagged 2 neurons; coverage_ok=True."
+          ],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "dc611966a10ac0e0e1b7d70a5e49a53074032cfcd00f579f3bb461a1a98565ab",
+          "manifest_run_id": "run_20261221T095700Z_45274ba8",
+          "latency_ms": 25183.66
+        },
+        {
+          "task_id": "BIO13_gustatory_SEZ_downstream",
+          "category": "valid_biological",
+          "domain": "feeding_gustatory",
+          "publication": "Shiu et al. (Nature 2024); Dorkenwald et al. (Nature 2024)",
+          "hypothesis": "Trace downstream SEZ targets of 5 left gustatory receptor neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940628673474",
+            "720575940621375231",
+            "720575940625507870",
+            "720575940635791167",
+            "720575940629270339"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Peripheral taste modality not subdivided in v2.1.0; nerve-entry truncation.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940621375231",
+              "post": "720575940631092943",
+              "hop": 1,
+              "syn_count": 74
+            },
+            {
+              "pre": "720575940628673474",
+              "post": "720575940621736669",
+              "hop": 1,
+              "syn_count": 42
+            },
+            {
+              "pre": "720575940621375231",
+              "post": "720575940620553094",
+              "hop": 1,
+              "syn_count": 35
+            },
+            {
+              "pre": "720575940628673474",
+              "post": "720575940629317450",
+              "hop": 1,
+              "syn_count": 34
+            },
+            {
+              "pre": "720575940621375231",
+              "post": "720575940614635175",
+              "hop": 1,
+              "syn_count": 26
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940621375231",
+              "post": "720575940631092943",
+              "hop": 1,
+              "syn_count": 74
+            },
+            {
+              "pre": "720575940628673474",
+              "post": "720575940621736669",
+              "hop": 1,
+              "syn_count": 42
+            },
+            {
+              "pre": "720575940621375231",
+              "post": "720575940620553094",
+              "hop": 1,
+              "syn_count": 35
+            },
+            {
+              "pre": "720575940628673474",
+              "post": "720575940629317450",
+              "hop": 1,
+              "syn_count": 34
+            },
+            {
+              "pre": "720575940621375231",
+              "post": "720575940614635175",
+              "hop": 1,
+              "syn_count": 26
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "2c5fb9fa3ecf02832cd4c3c65d7e2d310627b1d76c1bf56e1c39f01904cbba0a",
+          "manifest_run_id": "run_20261221T095725Z_2717b0b1",
+          "latency_ms": 248.32
+        },
+        {
+          "task_id": "BIO14_motor_SEZ_upstream",
+          "category": "valid_biological",
+          "domain": "feeding_motor",
+          "publication": "Shiu et al. (Nature 2024); Schlegel et al. (Nature 2024)",
+          "hypothesis": "Identify upstream premotor inputs onto 3 left central-brain motor neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940628372613",
+            "720575940625799513",
+            "720575940648804217"
+          ],
+          "traversal_params": {
+            "mode": "upstream",
+            "hops": 1,
+            "min_synapses": 10,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "Motor axons exit brain at nerves; excludes VNC neuromuscular targets.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940637936710",
+              "post": "720575940648804217",
+              "hop": 1,
+              "syn_count": 61
+            },
+            {
+              "pre": "720575940612952557",
+              "post": "720575940625799513",
+              "hop": 1,
+              "syn_count": 60
+            },
+            {
+              "pre": "720575940627107721",
+              "post": "720575940628372613",
+              "hop": 1,
+              "syn_count": 56
+            },
+            {
+              "pre": "720575940630034231",
+              "post": "720575940625799513",
+              "hop": 1,
+              "syn_count": 55
+            },
+            {
+              "pre": "720575940620335269",
+              "post": "720575940648804217",
+              "hop": 1,
+              "syn_count": 49
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940637936710",
+              "post": "720575940648804217",
+              "hop": 1,
+              "syn_count": 61
+            },
+            {
+              "pre": "720575940612952557",
+              "post": "720575940625799513",
+              "hop": 1,
+              "syn_count": 60
+            },
+            {
+              "pre": "720575940627107721",
+              "post": "720575940628372613",
+              "hop": 1,
+              "syn_count": 56
+            },
+            {
+              "pre": "720575940630034231",
+              "post": "720575940625799513",
+              "hop": 1,
+              "syn_count": 55
+            },
+            {
+              "pre": "720575940620335269",
+              "post": "720575940648804217",
+              "hop": 1,
+              "syn_count": 49
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS_WITH_WARNINGS",
+          "warnings": [
+            "QC flagged 1 neurons; coverage_ok=True."
+          ],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "b8689322be978134758496c1a37e1079e236dd1d0e71bcb3f979d029c0282f9e",
+          "manifest_run_id": "run_20261221T095725Z_edb7f459",
+          "latency_ms": 194.62
+        },
+        {
+          "task_id": "BIO15_JO_B_grooming_downstream",
+          "category": "valid_biological",
+          "domain": "grooming_mechanosensory",
+          "publication": "Dorkenwald et al. (Nature 2024); Shiu et al. (Nature 2024)",
+          "hypothesis": "Trace downstream antennal mechanosensory targets of 5 left JO-B neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940606871497",
+            "720575940623745869",
+            "720575940644057635",
+            "720575940630630225",
+            "720575940624594276"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "5 of 299 JO-B neurons sampled; chemical synapses only.",
+          "expected_edge_count": 1,
+          "actual_edge_count": 1,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940644057635",
+              "post": "720575940620731631",
+              "hop": 1,
+              "syn_count": 5
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940644057635",
+              "post": "720575940620731631",
+              "hop": 1,
+              "syn_count": 5
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS",
+          "warnings": [],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "ce68a258306a13ab7d68ef26c99d1950519536f99175b1f322c8fc66c82609b4",
+          "manifest_run_id": "run_20261221T095725Z_5e3f51dd",
+          "latency_ms": 162.53
+        },
+        {
+          "task_id": "BIO16_T4a_motion_downstream",
+          "category": "valid_biological",
+          "domain": "optic_motion",
+          "publication": "Matsliah et al. (Nature 2024); Lappalainen et al. (Nature 2024)",
+          "hypothesis": "Trace downstream motion-processing partners of 3 T4a neurons",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940605852192",
+            "720575940617407705",
+            "720575940629088508"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "limitations": "3 retinotopic T4a columns sampled; does not predict direction-selective gain.",
+          "expected_edge_count": 25,
+          "actual_edge_count": 25,
+          "expected_top5_edges": [
+            {
+              "pre": "720575940617407705",
+              "post": "720575940632504874",
+              "hop": 1,
+              "syn_count": 28
+            },
+            {
+              "pre": "720575940605852192",
+              "post": "720575940632504874",
+              "hop": 1,
+              "syn_count": 24
+            },
+            {
+              "pre": "720575940629088508",
+              "post": "720575940627190556",
+              "hop": 1,
+              "syn_count": 20
+            },
+            {
+              "pre": "720575940617407705",
+              "post": "720575940627706398",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940629088508",
+              "post": "720575940627706398",
+              "hop": 1,
+              "syn_count": 11
+            }
+          ],
+          "actual_top5_edges": [
+            {
+              "pre": "720575940617407705",
+              "post": "720575940632504874",
+              "hop": 1,
+              "syn_count": 28
+            },
+            {
+              "pre": "720575940605852192",
+              "post": "720575940632504874",
+              "hop": 1,
+              "syn_count": 24
+            },
+            {
+              "pre": "720575940629088508",
+              "post": "720575940627190556",
+              "hop": 1,
+              "syn_count": 20
+            },
+            {
+              "pre": "720575940617407705",
+              "post": "720575940627706398",
+              "hop": 1,
+              "syn_count": 11
+            },
+            {
+              "pre": "720575940629088508",
+              "post": "720575940627706398",
+              "hop": 1,
+              "syn_count": 11
+            }
+          ],
+          "literature_known_members": [],
+          "literature_known_members_found": null,
+          "reference_precision": 1.0,
+          "reference_recall": 1.0,
+          "reference_f1": 1.0,
+          "edge_weight_agreement": 1.0,
+          "verification_status": "SUCCESS_WITH_WARNINGS",
+          "warnings": [
+            "QC flagged 3 neurons; coverage_ok=True."
+          ],
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "f3d1bb106940c6c02910bce8efdbfcba3a05928eed38353d58fb498fd58f7f6b",
+          "manifest_run_id": "run_20261221T095725Z_8753bd74",
+          "latency_ms": 1977.87
+        },
+        {
+          "task_id": "BIO17_invalid_nonexistent_id_rejection",
+          "category": "invalid_control",
+          "domain": "negative_control_invalid_id",
+          "publication": "flywire-agent QA validation",
+          "hypothesis": "Query guaranteed non-existent root ID 720575940999999999 in v783",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940999999999"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": null,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "expected_status": "FAILED",
+          "verification_status": "FAILED",
+          "rejected_invalid": true,
+          "false_success": false,
+          "negative_disambiguation": "empty_due_to_unresolved_or_invalid_seed_identifiers",
+          "failure_reasons": [],
+          "manifest_plan_hash_sha256": "ff0426b45bed10b229738c84c6a1dd5e8aeff77cb5eacc81a4835d36d03bddeb",
+          "manifest_run_id": "run_20261221T095727Z_568750b1",
+          "latency_ms": 62.56
+        },
+        {
+          "task_id": "BIO18_unsupported_cleft_filter_rejection",
+          "category": "invalid_control",
+          "domain": "negative_control_unsupported_filter",
+          "publication": "flywire-agent QA validation",
+          "hypothesis": "Request unsupported min_cleft_score on proofread_connections_783.feather",
+          "annotation_version": "v783-zenodo10676866-annv2.1.0",
+          "input_seed_ids": [
+            "720575940618002644"
+          ],
+          "traversal_params": {
+            "mode": "downstream",
+            "hops": 1,
+            "min_synapses": 5,
+            "min_cleft_score": 50.0,
+            "neuropils": [],
+            "neurotransmitters": [],
+            "min_nt_confidence": null,
+            "partner_cell_types": [],
+            "top_k": 25,
+            "max_nodes": 250,
+            "max_edges": 1000,
+            "target_root_ids": [],
+            "target_cell_types": [],
+            "include_raw_synapses": false
+          },
+          "expected_status": "FAILED",
+          "verification_status": "FAILED_REJECTED",
+          "rejected_invalid": true,
+          "false_success": false,
+          "negative_disambiguation": null,
+          "failure_reasons": [
+            "min_cleft_score requested, but static connections table has no cleft_score column; refusing to silently drop filter."
+          ],
+          "manifest_plan_hash_sha256": null,
+          "manifest_run_id": null,
+          "latency_ms": 6.28
+        }
+      ],
+      "peak_traced_memory_kb": 616242.08
+    },
+    "5_flywire_orchestrated": {
+      "tasks_evaluated": 18,
+      "biological_tasks": 16,
+      "invalid_control_tasks": 2,
+      "invalid_queries_rejected": 2,
+      "invalid_control_rejection_rate": 1.0,
+      "false_success_count": 0,
+      "uncaught_exceptions": 0,
+      "mean_top_k_partner_precision": 0.9353,
+      "mean_top_k_partner_recall": 1.0,
+      "mean_top_k_partner_f1": 0.9563,
+      "exact_edge_count_agreement": 1.0,
+      "missing_edges_total": 0,
+      "extra_edges_total": 0,
+      "mapping_coverage": 1.0,
+      "literature_member_hit_rate": 0.3333,
+      "provenance_completeness_rate": 1.0,
+      "bio_latency_p50_ms": 365.15,
+      "bio_latency_p95_ms": 31434.47,
+      "latency_p50_ms": 333.18,
+      "latency_p95_ms": 31434.47,
+      "peak_traced_memory_kb": 542273.86
+    }
+  }
+}

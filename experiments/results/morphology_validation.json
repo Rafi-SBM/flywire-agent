@@ -1,0 +1,733 @@
+{
+  "phase": "Phases 26 & 27 \u2014 Independent Morphology & Multimodal QC Validation",
+  "connectivity_modality_loaded": true,
+  "sample_sizes": {
+    "total": 160,
+    "calibration": 80,
+    "held_out": 80
+  },
+  "calibration_derived_thresholds_no_status_leakage": {
+    "max_hairpin_99p": 0.22,
+    "max_thin_radius_99p": 0.0,
+    "min_largest_comp_frac_1p": 0.3417,
+    "max_bridged_gap_sum_99p": 16.51
+  },
+  "healing_masking_quantification": {
+    "raw_normal_fpr": 0.5,
+    "healed_1um_normal_fpr": 0.1636,
+    "healed_5um_normal_fpr": 0.0,
+    "raw_outlier_seg_comp_recall": 0.76,
+    "healed_1um_outlier_seg_comp_recall": 0.26,
+    "healed_5um_outlier_seg_comp_recall": 0.0,
+    "outlier_seg_mean_raw_components": 7.64,
+    "outlier_seg_mean_healed_5um_components": 1.04,
+    "normal_mean_raw_components": 5.41
+  },
+  "held_out_evaluation_no_status_leakage": {
+    "0_frozen_phase19_topology_baseline": {
+      "n": 80,
+      "tp": 2,
+      "fp": 2,
+      "fn": 23,
+      "tn": 53,
+      "abstained": 0,
+      "abstention_rate": 0.0,
+      "precision": 0.5,
+      "precision_ci95": [
+        0.15,
+        0.85
+      ],
+      "recall": 0.08,
+      "recall_ci95": [
+        0.0222,
+        0.2497
+      ],
+      "false_positive_rate": 0.0364,
+      "fpr_ci95": [
+        0.01,
+        0.1232
+      ],
+      "f1": 0.1379
+    },
+    "1_nontarget_metadata_only": {
+      "n": 80,
+      "tp": 5,
+      "fp": 6,
+      "fn": 20,
+      "tn": 49,
+      "abstained": 0,
+      "abstention_rate": 0.0,
+      "precision": 0.4545,
+      "precision_ci95": [
+        0.2127,
+        0.7199
+      ],
+      "recall": 0.2,
+      "recall_ci95": [
+        0.0886,
+        0.3913
+      ],
+      "false_positive_rate": 0.1091,
+      "fpr_ci95": [
+        0.051,
+        0.2183
+      ],
+      "f1": 0.2778
+    },
+    "2_topology_only": {
+      "n": 80,
+      "tp": 2,
+      "fp": 1,
+      "fn": 23,
+      "tn": 54,
+      "abstained": 0,
+      "abstention_rate": 0.0,
+      "precision": 0.6667,
+      "precision_ci95": [
+        0.2077,
+        0.9385
+      ],
+      "recall": 0.08,
+      "recall_ci95": [
+        0.0222,
+        0.2497
+      ],
+      "false_positive_rate": 0.0182,
+      "fpr_ci95": [
+        0.0032,
+        0.0961
+      ],
+      "f1": 0.1429
+    },
+    "3_geometry_only": {
+      "n": 80,
+      "tp": 1,
+      "fp": 3,
+      "fn": 24,
+      "tn": 52,
+      "abstained": 0,
+      "abstention_rate": 0.0,
+      "precision": 0.25,
+      "precision_ci95": [
+        0.0456,
+        0.6994
+      ],
+      "recall": 0.04,
+      "recall_ci95": [
+        0.0071,
+        0.1954
+      ],
+      "false_positive_rate": 0.0545,
+      "fpr_ci95": [
+        0.0187,
+        0.1485
+      ],
+      "f1": 0.069
+    },
+    "4_multimodal_blind_with_abstention": {
+      "n": 80,
+      "tp": 0,
+      "fp": 0,
+      "fn": 25,
+      "tn": 55,
+      "abstained": 5,
+      "abstention_rate": 0.0625,
+      "precision": 0.0,
+      "precision_ci95": [
+        0.0,
+        0.0
+      ],
+      "recall": 0.0,
+      "recall_ci95": [
+        0.0,
+        0.1332
+      ],
+      "false_positive_rate": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.0653
+      ],
+      "f1": 0.0
+    },
+    "4b_multimodal_blind_abstain_as_triage_flag": {
+      "n": 80,
+      "tp": 1,
+      "fp": 4,
+      "fn": 24,
+      "tn": 51,
+      "abstained": 5,
+      "abstention_rate": 0.0625,
+      "precision": 0.2,
+      "precision_ci95": [
+        0.0362,
+        0.6245
+      ],
+      "recall": 0.04,
+      "recall_ci95": [
+        0.0071,
+        0.1954
+      ],
+      "false_positive_rate": 0.0727,
+      "fpr_ci95": [
+        0.0286,
+        0.1726
+      ],
+      "f1": 0.0667
+    },
+    "5_with_target_status_metadata_upper_bound": {
+      "n": 80,
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "tn": 55,
+      "abstained": 0,
+      "abstention_rate": 0.0,
+      "precision": 1.0,
+      "precision_ci95": [
+        0.8668,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+        0.8668,
+        1.0
+      ],
+      "false_positive_rate": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.0653
+      ],
+      "f1": 1.0
+    }
+  },
+  "held_out_subgroups_multimodal_blind": {
+    "by_annotation_category": {
+      "biological_outlier_bio": {
+        "n": 20,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20,
+        "abstained": 1,
+        "abstention_rate": 0.05,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1611
+        ],
+        "f1": 0.0
+      },
+      "biological_outlier_seg": {
+        "n": 25,
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "tn": 0,
+        "abstained": 1,
+        "abstention_rate": 0.04,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.1332
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1": 0.0
+      },
+      "compact_valid": {
+        "n": 10,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10,
+        "abstained": 1,
+        "abstention_rate": 0.1,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.2775
+        ],
+        "f1": 0.0
+      },
+      "proofread_standard": {
+        "n": 25,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 25,
+        "abstained": 2,
+        "abstention_rate": 0.08,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1332
+        ],
+        "f1": 0.0
+      }
+    },
+    "by_super_class": {
+      "central": {
+        "n": 48,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "tn": 30,
+        "abstained": 1,
+        "abstention_rate": 0.0208,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.1759
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.1135
+        ],
+        "f1": 0.0
+      },
+      "descending": {
+        "n": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 0,
+        "abstained": 0,
+        "abstention_rate": 0.0,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.7935
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1": 0.0
+      },
+      "motor": {
+        "n": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "tn": 0,
+        "abstained": 0,
+        "abstention_rate": 0.0,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.6576
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1": 0.0
+      },
+      "optic": {
+        "n": 9,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 9,
+        "abstained": 1,
+        "abstention_rate": 0.1111,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.2992
+        ],
+        "f1": 0.0
+      },
+      "sensory": {
+        "n": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 5,
+        "abstained": 0,
+        "abstention_rate": 0.0,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.5615
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.4345
+        ],
+        "f1": 0.0
+      },
+      "visual_centrifugal": {
+        "n": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "abstained": 1,
+        "abstention_rate": 0.5,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.6576
+        ],
+        "f1": 0.0
+      },
+      "visual_projection": {
+        "n": 10,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 9,
+        "abstained": 2,
+        "abstention_rate": 0.2,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.7935
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.2992
+        ],
+        "f1": 0.0
+      }
+    },
+    "by_size_quartile": {
+      "Q1_<=_903um": {
+        "n": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "tn": 24,
+        "abstained": 1,
+        "abstention_rate": 0.0303,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.2992
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.138
+        ],
+        "f1": 0.0
+      },
+      "Q2_903_1418um": {
+        "n": 16,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "tn": 10,
+        "abstained": 1,
+        "abstention_rate": 0.0625,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.3903
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.2775
+        ],
+        "f1": 0.0
+      },
+      "Q3_1418_3262um": {
+        "n": 16,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "tn": 10,
+        "abstained": 2,
+        "abstention_rate": 0.125,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.3903
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.2775
+        ],
+        "f1": 0.0
+      },
+      "Q4_>_3262um": {
+        "n": 15,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 11,
+        "abstained": 1,
+        "abstention_rate": 0.0667,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.4899
+        ],
+        "false_positive_rate": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.2588
+        ],
+        "f1": 0.0
+      }
+    }
+  },
+  "held_out_ml_justification_check": {
+    "model": "L2_LogisticRegression_balanced_NumPy_morphology_geometry_only",
+    "features_used": [
+      "raw_components",
+      "healed_components",
+      "largest_component_fraction",
+      "bridged_edges_count",
+      "max_bridged_gap_um",
+      "sum_bridged_gap_um",
+      "healed_cable_um",
+      "max_seg_um",
+      "long_jump_fraction",
+      "hairpin_fraction",
+      "radius_median_nm",
+      "thin_radius_fraction",
+      "branch_to_leaf_ratio",
+      "branch_density_per_100um",
+      "healed_only_short_terminal_fraction",
+      "tortuosity"
+    ],
+    "top_feature_weights": {
+      "long_jump_fraction": -0.7241,
+      "max_seg_um": 0.7011,
+      "branch_to_leaf_ratio": -0.6849,
+      "tortuosity": -0.6767,
+      "max_bridged_gap_um": 0.5079,
+      "healed_cable_um": 0.5011,
+      "healed_only_short_terminal_fraction": 0.4149,
+      "healed_components": -0.3961
+    },
+    "held_out_metrics": {
+      "n": 80,
+      "tp": 22,
+      "fp": 19,
+      "fn": 3,
+      "tn": 36,
+      "abstained": 0,
+      "abstention_rate": 0.0,
+      "precision": 0.5366,
+      "precision_ci95": [
+        0.3875,
+        0.6794
+      ],
+      "recall": 0.88,
+      "recall_ci95": [
+        0.7004,
+        0.9583
+      ],
+      "false_positive_rate": 0.3455,
+      "fpr_ci95": [
+        0.2336,
+        0.4775
+      ],
+      "f1": 0.6667
+    }
+  },
+  "held_out_false_positives_examples": [],
+  "held_out_false_negatives_examples": [
+    {
+      "root_id": "720575940605912678",
+      "group": "biological_outlier_seg",
+      "super_class": "sensory",
+      "cell_type": "ORN_VA1d",
+      "flags": [
+        "low_raw_main_component_fraction:0.17"
+      ],
+      "score": 0.2265,
+      "raw_components": 18,
+      "healed_components": 1,
+      "healed_cable_um": 258.955
+    },
+    {
+      "root_id": "720575940624878602",
+      "group": "biological_outlier_seg",
+      "super_class": "central",
+      "cell_type": "CB3581",
+      "flags": [],
+      "score": 0.0,
+      "raw_components": 2,
+      "healed_components": 1,
+      "healed_cable_um": 899.793
+    },
+    {
+      "root_id": "720575940624972523",
+      "group": "biological_outlier_seg",
+      "super_class": "central",
+      "cell_type": "AVLP464",
+      "flags": [],
+      "score": 0.0,
+      "raw_components": 4,
+      "healed_components": 1,
+      "healed_cable_um": 6269.456
+    },
+    {
+      "root_id": "720575940656063649",
+      "group": "biological_outlier_seg",
+      "super_class": "central",
+      "cell_type": "aMe15",
+      "flags": [
+        "soma_disconnected_from_largest_component"
+      ],
+      "score": 0.345,
+      "raw_components": 9,
+      "healed_components": 1,
+      "healed_cable_um": 2656.824
+    },
+    {
+      "root_id": "720575940622787210",
+      "group": "biological_outlier_seg",
+      "super_class": "central",
+      "cell_type": "LAL076",
+      "flags": [
+        "low_raw_main_component_fraction:0.34",
+        "soma_disconnected_from_largest_component"
+      ],
+      "score": 0.3887,
+      "raw_components": 23,
+      "healed_components": 1,
+      "healed_cable_um": 2019.062
+    }
+  ],
+  "separate_synthetic_perturbation_robustness": {
+    "n": 32,
+    "tp": 16,
+    "fp": 2,
+    "fn": 0,
+    "tn": 14,
+    "abstained": 0,
+    "abstention_rate": 0.0,
+    "precision": 0.8889,
+    "precision_ci95": [
+      0.672,
+      0.969
+    ],
+    "recall": 1.0,
+    "recall_ci95": [
+      0.8064,
+      1.0
+    ],
+    "false_positive_rate": 0.125,
+    "fpr_ci95": [
+      0.035,
+      0.3602
+    ],
+    "f1": 0.9412
+  },
+  "duration_sec": 356.54
+}

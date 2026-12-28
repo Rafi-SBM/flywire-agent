@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "annotation_filters": {},
+    "cell_types": [],
+    "coordinates": [],
+    "dataset_identifiers": [],
+    "hemibrain_types": [],
+    "root_ids": [
+      "720575940990000001"
+    ],
+    "source_materialization": null,
+    "supervoxel_ids": []
+  },
+  "qc": {
+    "enabled": true,
+    "max_connected_components": 1,
+    "max_suspicious_terminal_fraction": 0.35,
+    "min_cable_length_um": null,
+    "require_soma_for_intrinsic_central": true,
+    "stratify_by": "super_class"
+  },
+  "question": "Replay vs migration on LC4",
+  "random_seed": 0,
+  "render_scene": true,
+  "resolution_policy": {
+    "allow_many_to_one_merge": true,
+    "allow_one_to_many_auto_select": false,
+    "min_l2_overlap": 0.8,
+    "mode": "fail_closed",
+    "require_exact_snapshot_if_historical": true
+  },
+  "schema_version": "1.0.0",
+  "snapshot": {
+    "allow_fallback_to_latest": false,
+    "annotation_table": "neuron_annotations",
+    "archive_path": null,
+    "dataset": "fafb_flywire",
+    "datastack": "flywire_fafb_production",
+    "is_migration": false,
+    "is_replay": true,
+    "materialization_version": 783,
+    "mode": "synthetic_fixture",
+    "release_tag": null,
+    "synapse_table": "synapses_nt_v1",
+    "table_versions": {},
+    "utc_timestamp": null
+  },
+  "target_snapshot": null,
+  "traversal": {
+    "hops": 1,
+    "include_raw_synapses": false,
+    "max_edges": 1000,
+    "max_nodes": 250,
+    "min_cleft_score": null,
+    "min_nt_confidence": null,
+    "min_synapses": 5,
+    "mode": "downstream",
+    "neuropils": [],
+    "neurotransmitters": [],
+    "partner_cell_types": [],
+    "target_cell_types": [],
+    "target_root_ids": [],
+    "top_k": 25
+  }
+}
